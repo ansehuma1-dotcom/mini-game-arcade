@@ -117,6 +117,56 @@ first game ships.
 
 2026-11-17 run (Day 14 — QUEUE 2 COMPLETE): All 5 games LIVE. First builder subagent died silently with no files; re-dispatched as 5 parallel per-game builders, all passed gates (Escape 16/16, Pet 12/12, Snowball 9/9, Heli 9/9, Snake 12/12 harness assertions + node --check). Assembly fixes: Jungle Snake keys renamed snake_* → jungle_* (snake_* already belong to Snake Rush in lang.js); thumbnail jungle-snake-thumb.svg (jungle-thumb.svg belongs to Jungle Jump). lang-day14.js: 30 keys × 11 languages, parity PASS. Push commit bfbc5726, verified live signed-out: all 13 URLs 200, homepage 72 cards, sitemap 6× 2026-11-17. Live play-check PASSED all 6 checks (homepage filters/language, Escape Room wrong code rejected + code 488 win + restart, Pet Care feed/play/sleep raise meters + restart, Snowball hit +10 + restart, Helicopter Up-button move + bird hits + restart, Jungle Snake steer + wall death + restart). Minor note: ArrowUp key presses aimed at the canvas element errored in the test browser (unknown outcome) — movement verified via Up button instead. Site now at 72 games. QUEUE 2 FINISHED (35 games, Days 8–14) — a Queue 3 proposal is needed from the user; do NOT invent one and keep publishing without him.
 
+## Queue 3 — APPROVED by the user 2026-12-02 08:33 PKT (WhatsApp "Approved")
+Same rules as Queue 1 and Queue 2: original code/art/names only, at least 5/day,
+quality gate per game, no AdSense, no Facebook posts, no header/menu redesign, no
+removals. Day 15 builds from the 2026-12-02 10:36 PKT daily run. Category, audience
+and thumbnail idea are assigned by the builder per game following the standing
+rules (existing categories preferred; create a new category only when its first
+game ships). Do not repeat a shipped game — none of these 35 names matches a
+shipped game (Car Parking is distinct from shipped Parking Puzzle; Fruit Merge is
+distinct from shipped Farm Merge).
+
+| Day | Game (original name) | Status |
+|-----|----------------------|--------|
+| 15 | Space Shooter | ✅ (LIVE 2026-12-02, commit a32fe8f5) |
+| 15 | Fruit Merge | ✅ (LIVE 2026-12-02, commit a32fe8f5) |
+| 15 | Typing Race | ✅ (LIVE 2026-12-02, commit a32fe8f5) |
+| 15 | Ice Cream Shop | ✅ (LIVE 2026-12-02, commit a32fe8f5) |
+| 15 | Car Parking | ✅ (LIVE 2026-12-02, commit a32fe8f5) |
+| 16 | Zombie Runner | ☐ |
+| 16 | Snap Cards | ☐ |
+| 16 | Times Table Race | ☐ |
+| 16 | Dog Runner | ☐ |
+| 16 | Domino Dash | ☐ |
+| 17 | Piano Tiles | ☐ |
+| 17 | Word Ladder | ☐ |
+| 17 | Slot Machine | ☐ |
+| 17 | Garden Grow | ☐ |
+| 17 | Bike Race | ☐ |
+| 18 | Tank Battle | ☐ |
+| 18 | Ghost Maze | ☐ |
+| 18 | Knight's Tour | ☐ |
+| 18 | Volleyball Spike | ☐ |
+| 18 | Smoothie Bar | ☐ |
+| 19 | Meteor Defense | ☐ |
+| 19 | Jigsaw Puzzle | ☐ |
+| 19 | Hangman | ☐ |
+| 19 | Cricket Hit | ☐ |
+| 19 | Train Builder | ☐ |
+| 20 | Samurai Dash | ☐ |
+| 20 | Pattern Memory | ☐ |
+| 20 | Color Match Cards | ☐ |
+| 20 | Lemonade Stand | ☐ |
+| 20 | Golf Mini | ☐ |
+| 21 | Dragon Flight | ☐ |
+| 21 | Pipe Connect | ☐ |
+| 21 | Spelling Bee | ☐ |
+| 21 | Castle Defense | ☐ |
+| 21 | Ski Slalom | ☐ |
+
+2026-12-02 run (Day 15 — QUEUE 3 START): All 5 games LIVE. First push attempt died in a service restart (nothing landed — head still 21a8497e); second attempt also died in a restart; third attempt succeeded, commit a32fe8f5. Verified live signed-out: all 5 pages + 5 thumbnails + lang-day15.js 200, homepage 77 cards, sitemap 6× 2026-12-02. Live play-check PASSED all 7 checks (Space Shooter score 0→10 + restart; Fruit Merge merge 0→40 + restart; Typing Race "milk" 0→10, WPM 30 + restart; Ice Cream Shop serve coins 0→15 + restart; Car Parking drive + timer 60→51 + restart; Español nav translate + Words filter shows 6 incl. Typing Race). No new categories (Arcade/Puzzle/Words/Idle all existed). Builder harness totals: Shooter 12/12, Fruit Merge 13/13, Typing 62/62, Ice Cream 31/31, Car Parking 22/22. Site now at 77 games.
+
 ## Daily run checklist
 1. Take the next FIVE (minimum) ☐ games in order; skip none, do not repeat a shipped game. If one fails its gate, publish the next game in the queue the same day to still reach 5 live games that day if possible; otherwise report the shortfall plainly.
 2. Build EACH game as a single original HTML+JS page (same standard header: ☰ left, logo,
