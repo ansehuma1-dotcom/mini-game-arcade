@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#fef3c7"/>
+  <circle cx="330" cy="48" r="26" fill="#fde68a" opacity="0.7"/>
+  <circle cx="60" cy="260" r="18" fill="#fde68a" opacity="0.7"/>
+  <!-- wooden box -->
+  <rect x="70" y="120" width="260" height="150" rx="10" fill="#b45309"/>
+  <rect x="70" y="120" width="260" height="150" rx="10" fill="none" stroke="#78350f" stroke-width="5"/>
+  <rect x="70" y="120" width="260" height="18" rx="9" fill="#92400e"/>
+  <rect x="70" y="252" width="260" height="18" rx="9" fill="#92400e"/>
+  <!-- stacked fruits in the box -->
+  <!-- melon (big, bottom left) -->
+  <circle cx="150" cy="222" r="46" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+  <path d="M 118 196 Q 150 222 118 248" fill="none" stroke="#15803d" stroke-width="3"/>
+  <path d="M 182 196 Q 150 222 182 248" fill="none" stroke="#15803d" stroke-width="3"/>
+  <ellipse cx="160" cy="182" rx="12" ry="5" fill="#16a34a" transform="rotate(-30 160 182)"/>
+  <circle cx="136" cy="208" r="7" fill="#ffffff" opacity="0.45"/>
+  <!-- apple (bottom right) -->
+  <circle cx="262" cy="228" r="36" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+  <line x1="262" y1="192" x2="262" y2="182" stroke="#166534" stroke-width="3"/>
+  <ellipse cx="272" cy="188" rx="10" ry="4" fill="#16a34a" transform="rotate(-30 272 188)"/>
+  <circle cx="250" cy="216" r="6" fill="#ffffff" opacity="0.45"/>
+  <!-- orange (middle) -->
+  <circle cx="205" cy="172" r="30" fill="#f97316" stroke="#c2410c" stroke-width="3"/>
+  <line x1="205" y1="142" x2="205" y2="134" stroke="#166534" stroke-width="3"/>
+  <ellipse cx="214" cy="138" rx="9" ry="4" fill="#16a34a" transform="rotate(-30 214 138)"/>
+  <circle cx="195" cy="162" r="5" fill="#ffffff" opacity="0.45"/>
+  <!-- grape pair merging (top right) -->
+  <circle cx="292" cy="128" r="21" fill="#8b5cf6" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="322" cy="142" r="21" fill="#8b5cf6" stroke="#6d28d9" stroke-width="3"/>
+  <ellipse cx="300" cy="104" rx="9" ry="4" fill="#16a34a" transform="rotate(-30 300 104)"/>
+  <ellipse cx="330" cy="118" rx="9" ry="4" fill="#16a34a" transform="rotate(-30 330 118)"/>
+  <!-- cherry + strawberry dropping in (top left) -->
+  <circle cx="112" cy="96" r="13" fill="#e11d48" stroke="#9f1239" stroke-width="3"/>
+  <line x1="112" y1="83" x2="112" y2="74" stroke="#166534" stroke-width="3"/>
+  <circle cx="150" cy="72" r="17" fill="#f43f5e" stroke="#be123c" stroke-width="3"/>
+  <line x1="150" y1="55" x2="150" y2="46" stroke="#166534" stroke-width="3"/>
+  <ellipse cx="159" cy="50" rx="9" ry="4" fill="#16a34a" transform="rotate(-30 159 50)"/>
+  <!-- merge sparkles -->
+  <path d="M 250 96 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#facc15"/>
+  <path d="M 178 118 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#facc15"/>
+  <path d="M 330 82 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#facc15"/>
+  <!-- title -->
+  <text x="200" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#78350f">Fruit Merge</text>
+</svg>

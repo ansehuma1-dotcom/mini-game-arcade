@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fruit Merge — Free Puzzle Game | Mini Game Arcade</title>
+<meta name="description" content="Play Fruit Merge free online: drop fruits into the box and merge matching pairs into bigger fruits — from a tiny cherry all the way to a giant melon. Don't let the pile cross the line!">
+<meta name="keywords" content="fruit merge game, merge game free, fruit puzzle game, free kids puzzle game">
+<meta property="og:title" content="Fruit Merge — Mini Game Arcade">
+<meta property="og:description" content="Play Fruit Merge free online: drop fruits into the box and merge matching pairs into bigger fruits — from a tiny cherry all the way to a giant melon. Don't let the pile cross the line!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/fruit-merge.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/fruit-merge.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="puzzle">Puzzle</p> <p class="tag" data-i18n="all_ages">All Ages</p>
+  <h1>Fruit Merge</h1>
+  <p data-i18n="fmerge_intro">Drop fruits into the box and merge matching pairs into bigger and bigger fruits — from a tiny cherry all the way to a giant melon!</p>
+  <p data-i18n="fmerge_desc">Drop fruits into the box and merge matching pairs into bigger fruits — cherry to melon! Stack too high and it's game over.</p>
+  <div class="hud">
+    <span><span data-i18n="fmerge_score">Score:</span> <strong id="score">0</strong></span>
+    <span><span data-i18n="fmerge_best">Best:</span> <strong id="best">0</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Press Play to drop your first fruit!</p>
+    <canvas id="game" width="400" height="400" aria-label="Fruit Merge game area" style="max-width:400px;height:auto;border:2px solid #000;border-radius:16px"></canvas>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn small" id="playBtn" type="button" data-i18n="play_fmerge">Play Fruit Merge</button>
+      <button class="btn small secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="fmerge_how">How to play: move with the mouse, touch, or arrow keys, then click, tap, or press Space to drop a fruit. Two identical fruits that touch merge into the next bigger fruit and score points. If the pile crosses the dashed line, the game ends — don't let it stack too high!</p>
+<script>
+(function(){
+  var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+  var scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),
+      status=document.getElementById('status');
+  var W=400,H=400,LEFT=20,RIGHT=380,FLOOR=380,DANGER=100,GRAV=0.4,MAXV=11;
+  // Fruit ladder: cherry -> strawberry -> grape -> orange -> apple -> pear -> melon.
+  var FRUITS=[
+    {name:'Cherry',    r:11, color:'#e11d48', dark:'#9f1239'},
+    {name:'Strawberry',r:15, color:'#f43f5e', dark:'#be123c'},
+    {name:'Grape',     r:20, color:'#8b5cf6', dark:'#6d28d9'},
+    {name:'Orange',    r:26, color:'#f97316', dark:'#c2410c'},
+    {name:'Apple',     r:32, color:'#dc2626', dark:'#991b1b'},
+    {name:'Pear',      r:39, color:'#84cc16', dark:'#4d7c0f'},
+    {name:'Melon',     r:47, color:'#22c55e', dark:'#15803d'}
+  ];
+  var fruits,score,best,over,running,nextLevel,dropX,dropCooldown,overTimer;
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem('fruitMergeBest'):null;
+      best=v?parseInt(v,10)||0:0;
+    }catch(e){best=0;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem('fruitMergeBest',String(best));}catch(e){}
+  }
+  function updateHUD(){
+    scoreEl.textContent=score;
+    bestEl.textContent=best;
+  }
+  function randomDropLevel(){return Math.floor(Math.random()*4);}
+  function clampDropX(x){
+    var r=FRUITS[nextLevel].r;
+    if(x<LEFT+r)x=LEFT+r;
+    if(x>RIGHT-r)x=RIGHT-r;
+    return x;
+  }
+  function reset(){
+    fruits=[];
+    score=0;over=false;running=false;overTimer=0;dropCooldown=0;
+    nextLevel=randomDropLevel();dropX=200;
+    updateHUD();
+    status.textContent='Press Play to drop your first fruit!';
+  }
+  function start(){
+    if(over)reset();
+    if(running)return;
+    running=true;
+  }
+  function doDrop(force){
+    if(!force&&dropCooldown>0)return;
+    if(over)return;
+    var r=FRUITS[nextLevel].r;
+    fruits.push({level:nextLevel,x:clampDropX(dropX),y:52,vx:0,vy:0,cool:0});
+    nextLevel=randomDropLevel();
+    dropCooldown=24;
+    beep(520,0.08);
+  }
+  function gameOver(){
+    over=true;running=false;
+    if(score>best){best=score;saveBest();}
+    updateHUD();
+    status.textContent='Game over! The pile crossed the line. Score '+score+'. Press Restart or Play to try again.';
+    beep(220,0.3);
+  }
+  function mergePair(a,b){
+    var nl=a.level+1;
+    var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    var i=fruits.indexOf(a);if(i>=0)fruits.splice(i,1);
+    var j=fruits.indexOf(b);if(j>=0)fruits.splice(j,1);
+    if(a.level>=FRUITS.length-1){
+      score+=500;
+      status.textContent='Melon mash! +500 bonus points!';
+      beep(1320,0.25);
+    }else{
+      fruits.push({level:nl,x:mx,y:my,vx:0,vy:-1,cool:10});
+      score+=(nl+1)*10;
+      beep(440+nl*80,0.12);
+      if(nl>=4)status.textContent='Nice! You made a '+FRUITS[nl].name+'! +'+((nl+1)*10)+' points.';
+    }
+    updateHUD();
+  }
+  function physicsStep(){
+    if(over)return;
+    if(dropCooldown>0)dropCooldown--;
+    var i,j,a,b,dx,dy,dist,minDist,nx,ny,overlap,m1,m2;
+    // gravity + integrate
+    for(i=0;i<fruits.length;i++){
+      a=fruits[i];
+      a.vy=Math.min(a.vy+GRAV,MAXV);
+      a.x+=a.vx;a.y+=a.vy;
+      a.vx*=0.995;
+      if(a.cool>0)a.cool--;
+      // walls
+      if(a.x-FRUITS[a.level].r<LEFT){a.x=LEFT+FRUITS[a.level].r;a.vx=Math.abs(a.vx)*0.3;}
+      if(a.x+FRUITS[a.level].r>RIGHT){a.x=RIGHT-FRUITS[a.level].r;a.vx=-Math.abs(a.vx)*0.3;}
+      // floor
+      if(a.y+FRUITS[a.level].r>FLOOR){
+        a.y=FLOOR-FRUITS[a.level].r;
+        a.vy=Math.abs(a.vy)>1.2?-a.vy*0.25:0;
+        a.vx*=0.85;
+      }
+      if(a.y-FRUITS[a.level].r<0){a.y=FRUITS[a.level].r;a.vy=Math.abs(a.vy);}
+    }
+    // circle collisions (2 passes for stability)
+    for(var pass=0;pass<2;pass++){
+      for(i=0;i<fruits.length;i++){
+        for(j=i+1;j<fruits.length;j++){
+          a=fruits[i];b=fruits[j];
+          dx=b.x-a.x;dy=b.y-a.y;
+          minDist=FRUITS[a.level].r+FRUITS[b.level].r;
+          dist=Math.sqrt(dx*dx+dy*dy);
+          if(dist>=minDist||dist===0)continue;
+          nx=dx/dist;ny=dy/dist;
+          overlap=(minDist-dist)/2;
+          m1=FRUITS[a.level].r*FRUITS[a.level].r;
+          m2=FRUITS[b.level].r*FRUITS[b.level].r;
+          var tot=m1+m2;
+          a.x-=nx*overlap*2*(m2/tot);
+          a.y-=ny*overlap*2*(m2/tot);
+          b.x+=nx*overlap*2*(m1/tot);
+          b.y+=ny*overlap*2*(m1/tot);
+          // Fully inelastic contact: remove the approaching velocity along
+          // the normal so a resting pile cannot build up downward speed.
+          var rvx=b.vx-a.vx,rvy=b.vy-a.vy;
+          var vn=rvx*nx+rvy*ny;
+          if(vn<0){
+            var inv1=1/m1,inv2=1/m2;
+            var jimp=-vn/(inv1+inv2);
+            a.vx-=jimp*inv1*nx;a.vy-=jimp*inv1*ny;
+            b.vx+=jimp*inv2*nx;b.vy+=jimp*inv2*ny;
+          }
+        }
+      }
+    }
+    // re-apply box constraints after collisions (a heavy pile must not sink through the floor)
+    for(i=0;i<fruits.length;i++){
+      a=fruits[i];
+      if(a.x-FRUITS[a.level].r<LEFT)a.x=LEFT+FRUITS[a.level].r;
+      if(a.x+FRUITS[a.level].r>RIGHT)a.x=RIGHT-FRUITS[a.level].r;
+      if(a.y+FRUITS[a.level].r>FLOOR){a.y=FLOOR-FRUITS[a.level].r;if(a.vy>0)a.vy=0;}
+    }
+    // merges: identical fruits that overlap become the next bigger fruit
+    var merged=true;
+    while(merged){
+      merged=false;
+      for(i=0;i<fruits.length&&!merged;i++){
+        for(j=i+1;j<fruits.length;j++){
+          a=fruits[i];b=fruits[j];
+          if(a.level!==b.level||a.cool>0||b.cool>0)continue;
+          dx=b.x-a.x;dy=b.y-a.y;
+          minDist=FRUITS[a.level].r+FRUITS[b.level].r;
+          dist=Math.sqrt(dx*dx+dy*dy);
+          if(dist<minDist+1){
+            mergePair(a,b);
+            merged=true;
+            break;
+          }
+        }
+      }
+    }
+    // game over: any fruit resting above the danger line for ~1.5s
+    var above=false;
+    for(i=0;i<fruits.length;i++){
+      if(fruits[i].y-FRUITS[fruits[i].level].r<DANGER){above=true;break;}
+    }
+    if(above){
+      overTimer++;
+      if(overTimer>90)gameOver();
+    }else{
+      overTimer=0;
+    }
+  }
+  function drawFruit(x,y,level){
+    var f=FRUITS[level];
+    ctx.fillStyle=f.color;
+    ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=f.dark;ctx.lineWidth=2;ctx.stroke();
+    // leaf + stem
+    ctx.strokeStyle='#166534';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y-f.r+2);ctx.lineTo(x,y-f.r-4);ctx.stroke();
+    ctx.fillStyle='#16a34a';
+    ctx.beginPath();ctx.ellipse(x+5,y-f.r-2,5,2.5,-0.6,0,Math.PI*2);ctx.fill();
+    // shine
+    ctx.fillStyle='rgba(255,255,255,0.45)';
+    ctx.beginPath();ctx.arc(x-f.r*0.35,y-f.r*0.35,Math.max(2,f.r*0.18),0,Math.PI*2);ctx.fill();
+    // melon stripes
+    if(level===6){
+      ctx.strokeStyle=f.dark;ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(x,y,f.r*0.55,Math.PI*0.15,Math.PI*0.85);ctx.stroke();
+      ctx.beginPath();ctx.arc(x,y,f.r*0.55,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // backdrop
+    ctx.fillStyle='#fffbeb';ctx.fillRect(0,0,W,H);
+    // box interior
+    ctx.fillStyle='#fef9c3';ctx.fillRect(LEFT,0,RIGHT-LEFT,FLOOR);
+    // danger line
+    ctx.strokeStyle='#dc2626';ctx.lineWidth=2;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(LEFT,DANGER);ctx.lineTo(RIGHT,DANGER);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#dc2626';ctx.font='bold 11px sans-serif';ctx.textAlign='left';
+    ctx.fillText('Do not cross!',LEFT+6,DANGER-6);
+    // box walls
+    ctx.fillStyle='#92400e';
+    ctx.fillRect(LEFT-6,0,6,FLOOR+6);
+    ctx.fillRect(RIGHT,0,6,FLOOR+6);
+    ctx.fillRect(LEFT-6,FLOOR,RIGHT-LEFT+12,8);
+    // drop preview + guide
+    if(running&&!over){
+      ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.moveTo(dropX,52+FRUITS[nextLevel].r);ctx.lineTo(dropX,FLOOR);ctx.stroke();
+      ctx.setLineDash([]);
+      drawFruit(dropX,52,nextLevel);
+    }
+    // fruits
+    for(var i=0;i<fruits.length;i++){
+      drawFruit(fruits[i].x,fruits[i].y,fruits[i].level);
+    }
+    if(!running&&!over){
+      ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#fff';ctx.font='bold 22px sans-serif';ctx.textAlign='center';
+      ctx.fillText('Press Play to start!',W/2,H/2);
+    }
+    if(over){
+      ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
+      ctx.fillText('GAME OVER',W/2,190);
+      ctx.font='18px sans-serif';
+      ctx.fillText('Score: '+score+'   Best: '+best,W/2,224);
+      ctx.fillText('Press Restart or Play to try again',W/2,254);
+    }
+  }
+  function loop(){
+    if(running&&!over)physicsStep();
+    draw();
+    requestAnimationFrame(loop);
+  }
+  // controls
+  document.getElementById('playBtn').addEventListener('click',function(){start();beep(660,0.1);});
+  document.getElementById('restartBtn').addEventListener('click',function(){reset();start();beep(660,0.1);});
+  function canvasX(e){
+    var rect=canvas.getBoundingClientRect();
+    return (e.clientX-rect.left)*(W/rect.width);
+  }
+  canvas.addEventListener('pointermove',function(e){dropX=clampDropX(canvasX(e));});
+  canvas.addEventListener('pointerdown',function(e){
+    dropX=clampDropX(canvasX(e));
+    start();
+    doDrop(false);
+    e.preventDefault();
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'){dropX=clampDropX(dropX-14);start();e.preventDefault();}
+    else if(k==='ArrowRight'){dropX=clampDropX(dropX+14);start();e.preventDefault();}
+    else if(k==='ArrowDown'){start();doDrop(false);e.preventDefault();}
+    else if(k===' '||k==='Enter'){start();doDrop(false);e.preventDefault();}
+  });
+  loadBest();
+  reset();
+  loop();
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__fmergeTest={
+    state:function(){return {score:score,best:best,over:over,running:running,count:fruits.length,next:nextLevel,fruits:fruits.map(function(f){return {level:f.level,x:Math.round(f.x),y:Math.round(f.y)};})};},
+    step:function(n){n=n||1;for(var i=0;i<n;i++)physicsStep();},
+    reset:reset,
+    start:start,
+    dropAt:function(x){dropX=x;doDrop(true);},
+    forceMerge:function(level,x){
+      level=level||0;x=x||200;
+      fruits.push({level:level,x:x,y:200,vx:0,vy:0,cool:0});
+      fruits.push({level:level,x:x+FRUITS[level].r,y:200,vx:0,vy:0,cool:0});
+    },
+    spawnAt:function(level,x,y){fruits.push({level:level,x:x,y:y,vx:0,vy:0,cool:0});}
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+</body>
+</html>

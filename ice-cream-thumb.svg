@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ice Cream Shop thumbnail">
+  <rect width="400" height="300" fill="#fef3c7"/>
+  <rect width="400" height="110" fill="#fde68a"/>
+  <rect y="106" width="400" height="8" fill="#f59e0b"/>
+  <text x="200" y="52" font-family="sans-serif" font-size="30" font-weight="bold" fill="#92400e" text-anchor="middle">Ice Cream Shop</text>
+  <text x="200" y="86" font-family="sans-serif" font-size="15" fill="#92400e" text-anchor="middle">Fresh scoops every day!</text>
+  <!-- shop counter -->
+  <rect y="210" width="400" height="90" fill="#b45309"/>
+  <rect y="210" width="400" height="10" fill="#d97706"/>
+  <!-- happy customer -->
+  <circle cx="95" cy="160" r="46" fill="#fcd34d" stroke="#b45309" stroke-width="3"/>
+  <circle cx="78" cy="150" r="5" fill="#000"/>
+  <circle cx="112" cy="150" r="5" fill="#000"/>
+  <path d="M 75 168 Q 95 188 115 168" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M 60 118 Q 95 96 130 118" stroke="#92400e" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- order bubble -->
+  <circle cx="205" cy="150" r="34" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="205" cy="138" r="9" fill="#ff8fab"/>
+  <circle cx="205" cy="158" r="9" fill="#7fe7b0"/>
+  <!-- big triple-scoop cone on the counter -->
+  <circle cx="310" cy="120" r="26" fill="#6c8cff" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+  <circle cx="302" cy="112" r="7" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="286" cy="152" r="26" fill="#ff8fab" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+  <circle cx="334" cy="152" r="26" fill="#fff8dc" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+  <circle cx="278" cy="144" r="7" fill="rgba(255,255,255,0.5)"/>
+  <path d="M 282 176 L 338 176 L 310 258 Z" fill="#e8a94e" stroke="#b97e2e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 292 192 L 314 216 M 328 192 L 306 216" stroke="#b97e2e" stroke-width="2"/>
+  <circle cx="310" cy="96" r="6" fill="#ef4444"/>
+  <!-- coins -->
+  <circle cx="48" cy="252" r="14" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  <text x="48" y="258" font-family="sans-serif" font-size="15" font-weight="bold" fill="#92400e" text-anchor="middle">$</text>
+  <circle cx="80" cy="262" r="14" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  <text x="80" y="268" font-family="sans-serif" font-size="15" font-weight="bold" fill="#92400e" text-anchor="middle">$</text>
+  <circle cx="112" cy="252" r="14" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  <text x="112" y="258" font-family="sans-serif" font-size="15" font-weight="bold" fill="#92400e" text-anchor="middle">$</text>
+</svg>
