@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mini-game-arcade-tau.vercel.app/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -489,6 +489,36 @@
   <url>
     <loc>https://mini-game-arcade-tau.vercel.app/car-parking.html</loc>
     <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mini-game-arcade-tau.vercel.app/zombie-runner.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mini-game-arcade-tau.vercel.app/snap-cards.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mini-game-arcade-tau.vercel.app/times-table-race.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mini-game-arcade-tau.vercel.app/dog-runner.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mini-game-arcade-tau.vercel.app/domino-dash.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap Cards — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Snap Cards free online: flip two cards at a time, remember where each picture hides, and snap up all 6 matching pairs — every match scores 10 points.">
+<meta name="keywords" content="snap cards game, card matching game, memory card game free, free kids arcade game">
+<meta property="og:title" content="Snap Cards — Mini Game Arcade">
+<meta property="og:description" content="Play Snap Cards free online: flip two cards at a time, remember where each picture hides, and snap up all 6 matching pairs — every match scores 10 points.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/snap-cards.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/snap-cards.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.snap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px;margin:16px auto}
+.snap-card{aspect-ratio:3/4;border:2px solid #000;border-radius:14px;background:#FF90E8;color:#000;font-size:2.4rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease;min-height:88px;touch-action:manipulation}
+.snap-card:hover,.snap-card:focus{outline:3px solid #23A094;outline-offset:2px}
+.snap-card .snap-sym{display:none}
+.snap-card.flipped{background:#fff;transform:rotateY(180deg)}
+.snap-card.flipped .snap-sym{display:block;transform:rotateY(180deg)}
+.snap-card.flipped .snap-q{display:none}
+.snap-card.matched{background:#bbf7d0;border-color:#15803d;cursor:default}
+.snap-card:disabled{cursor:default}
+.snap-win{display:none;background:#bbf7d0;border:2px solid #15803d;border-radius:12px;padding:12px 16px;font-weight:700;margin:12px 0}
+.snap-win.show{display:block}
+@media(max-width:420px){.snap-card{font-size:1.9rem;min-height:72px}}
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="cards">Cards</p> <p class="tag" data-i18n="all_ages">All Ages</p>
+  <h1>Snap Cards</h1>
+  <p data-i18n="snap_intro">Flip two cards at a time and snap up all 6 matching pairs — every match scores 10 points!</p>
+  <p data-i18n="snap_desc">A fast card-matching game: flip the cards, remember where each picture hides, and snap up all 6 pairs.</p>
+  <div class="hud">
+    <span><span data-i18n="score">Score:</span> <strong id="score">0</strong></span>
+    <span><span data-i18n="moves">Moves:</span> <strong id="moves">0</strong></span>
+    <span><span data-i18n="snap_pairs">Pairs:</span> <strong id="pairs">0/6</strong></span>
+    <span><span data-i18n="time">Time:</span> <strong id="time">0:00</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Press Play to start!</p>
+    <p id="winMsg" class="snap-win" data-i18n="snap_win" aria-live="polite">You found all 6 pairs!</p>
+    <div class="snap-grid" id="snapGrid" aria-label="Snap Cards game board"></div>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn small" id="playBtn" type="button" data-i18n="play_snap">Play Snap Cards</button>
+      <button class="btn small secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="snap_how">How to play: tap or click a card to flip it, then flip a second card. If the pictures match, you score 10 points and the pair stays face up — Snap! If they don't match, they flip back over, so remember where they were. Find all 6 pairs to win. Keyboard: Tab to a card, then press Enter or Space to flip it.</p>
+<script>
+(function(){
+  var SYMBOLS=['\u{1F353}','\u{1F680}','\u{1F438}','\u{1F3B8}','\u{1F33B}','\u{1F98B}'];
+  var TOTAL_PAIRS=6, MATCH_POINTS=10, FLIP_BACK_MS=800;
+  var grid=document.getElementById('snapGrid');
+  var scoreEl=document.getElementById('score'),movesEl=document.getElementById('moves'),
+      pairsEl=document.getElementById('pairs'),timeEl=document.getElementById('time'),
+      statusEl=document.getElementById('status'),winEl=document.getElementById('winMsg');
+  var deck=[],cards=[],flipped=[],lock=false,
+      score=0,moves=0,pairs=0,seconds=0,timerId=null,won=false,started=false;
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  function fmtTime(s){
+    var m=Math.floor(s/60),r=s%60;
+    return m+':'+(r<10?'0':'')+r;
+  }
+  function updateHUD(){
+    scoreEl.textContent=score;
+    movesEl.textContent=moves;
+    pairsEl.textContent=pairs+'/'+TOTAL_PAIRS;
+    timeEl.textContent=fmtTime(seconds);
+  }
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var t=a[i];a[i]=a[j];a[j]=t;
+    }
+    return a;
+  }
+  function buildDeck(){
+    deck=shuffle(SYMBOLS.concat(SYMBOLS).slice());
+  }
+  function buildBoard(){
+    grid.innerHTML='';
+    cards=[];
+    for(var i=0;i<deck.length;i++){
+      (function(idx){
+        var b=document.createElement('button');
+        b.type='button';
+        b.className='snap-card';
+        b.setAttribute('aria-label','Card '+(idx+1));
+        var q=document.createElement('span');
+        q.className='snap-q';
+        q.textContent='?';
+        var s=document.createElement('span');
+        s.className='snap-sym';
+        s.textContent=deck[idx];
+        b.appendChild(q);
+        b.appendChild(s);
+        b.addEventListener('click',function(){flipCard(idx);});
+        grid.appendChild(b);
+        cards.push(b);
+      })(i);
+    }
+  }
+  function startTimer(){
+    if(timerId!==null)return;
+    timerId=setInterval(function(){
+      seconds++;
+      timeEl.textContent=fmtTime(seconds);
+    },1000);
+  }
+  function stopTimer(){
+    if(timerId!==null){clearInterval(timerId);timerId=null;}
+  }
+  function startGame(){
+    if(won)reset();
+    if(!started){
+      started=true;
+      startTimer();
+      statusEl.textContent='Find all 6 pairs!';
+    }
+  }
+  function reset(){
+    stopTimer();
+    score=0;moves=0;pairs=0;seconds=0;
+    flipped=[];lock=false;won=false;started=false;
+    winEl.classList.remove('show');
+    buildDeck();
+    buildBoard();
+    updateHUD();
+    statusEl.textContent='Press Play to start!';
+  }
+  function flipCard(idx){
+    if(lock||won)return;
+    var card=cards[idx];
+    if(!card||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+    if(!started)startGame();
+    card.classList.add('flipped');
+    flipped.push(idx);
+    beep(660,0.08);
+    if(flipped.length<2)return;
+    moves++;
+    var a=flipped[0],b=flipped[1];
+    flipped=[];
+    if(deck[a]===deck[b]){
+      cards[a].classList.add('matched');
+      cards[b].classList.add('matched');
+      cards[a].disabled=true;
+      cards[b].disabled=true;
+      score+=MATCH_POINTS;
+      pairs++;
+      updateHUD();
+      statusEl.textContent='Snap! +10 points.';
+      beep(990,0.15);
+      if(pairs>=TOTAL_PAIRS)winGame();
+    }else{
+      lock=true;
+      updateHUD();
+      statusEl.textContent='No match — try again!';
+      beep(220,0.15);
+      setTimeout(function(){
+        cards[a].classList.remove('flipped');
+        cards[b].classList.remove('flipped');
+        lock=false;
+      },FLIP_BACK_MS);
+    }
+  }
+  function winGame(){
+    won=true;
+    stopTimer();
+    winEl.classList.add('show');
+    statusEl.textContent='You found all 6 pairs! Score '+score+' in '+moves+' moves, '+fmtTime(seconds)+'.';
+    beep(880,0.2);
+    setTimeout(function(){beep(1320,0.25);},200);
+  }
+  document.getElementById('playBtn').addEventListener('click',function(){startGame();beep(660,0.1);});
+  document.getElementById('restartBtn').addEventListener('click',function(){reset();startGame();beep(660,0.1);});
+  buildDeck();
+  buildBoard();
+  updateHUD();
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__snapTest={
+    state:function(){return {score:score,moves:moves,pairs:pairs,seconds:seconds,won:won,started:started,locked:lock,flippedUp:cards.filter(function(c){return c.classList.contains('flipped');}).length,matched:cards.filter(function(c){return c.classList.contains('matched');}).length};},
+    deck:function(){return deck.slice();},
+    flip:function(i){flipCard(i);},
+    start:startGame,
+    reset:reset,
+    setFlipDelay:function(ms){FLIP_BACK_MS=ms;}
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+</body>
+</html>
