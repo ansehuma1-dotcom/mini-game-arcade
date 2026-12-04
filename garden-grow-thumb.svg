@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Garden Grow thumbnail: sunny garden plots with sprouting plants and a watering can">
+  <rect width="400" height="300" fill="#7dd3fc"/>
+  <rect y="180" width="400" height="120" fill="#4ade80"/>
+  <!-- sun -->
+  <g>
+    <circle cx="330" cy="52" r="34" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+    <g stroke="#f59e0b" stroke-width="5" stroke-linecap="round">
+      <line x1="330" y1="6" x2="330" y2="16"/><line x1="330" y1="88" x2="330" y2="98"/>
+      <line x1="284" y1="52" x2="294" y2="52"/><line x1="366" y1="52" x2="376" y2="52"/>
+      <line x1="298" y1="20" x2="305" y2="27"/><line x1="355" y1="77" x2="362" y2="84"/>
+      <line x1="362" y1="20" x2="355" y2="27"/><line x1="305" y1="77" x2="298" y2="84"/>
+    </g>
+    <circle cx="320" cy="46" r="4" fill="#92400e"/><circle cx="340" cy="46" r="4" fill="#92400e"/>
+    <path d="M320 60 Q330 68 340 60" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- clouds -->
+  <g fill="#f0f9ff" opacity="0.9">
+    <ellipse cx="80" cy="55" rx="42" ry="16"/><ellipse cx="105" cy="45" rx="30" ry="14"/>
+    <ellipse cx="210" cy="38" rx="34" ry="12"/><ellipse cx="230" cy="48" rx="24" ry="10"/>
+  </g>
+  <!-- garden plots -->
+  <g>
+    <rect x="30" y="200" width="110" height="70" rx="10" fill="#92400e"/>
+    <rect x="38" y="208" width="94" height="54" rx="8" fill="#78350f"/>
+    <rect x="150" y="200" width="110" height="70" rx="10" fill="#92400e"/>
+    <rect x="158" y="208" width="94" height="54" rx="8" fill="#78350f"/>
+    <rect x="270" y="200" width="110" height="70" rx="10" fill="#92400e"/>
+    <rect x="278" y="208" width="94" height="54" rx="8" fill="#78350f"/>
+    <!-- carrot sprout -->
+    <g>
+      <path d="M85 210 L85 188" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M85 192 Q72 182 66 172 Q80 174 85 186" fill="#22c55e"/>
+      <path d="M85 192 Q98 182 104 172 Q90 174 85 186" fill="#22c55e"/>
+      <path d="M85 188 Q85 176 78 168 Q88 172 90 182" fill="#4ade80"/>
+      <ellipse cx="85" cy="214" rx="10" ry="7" fill="#ea580c"/>
+    </g>
+    <!-- tomato plant -->
+    <g>
+      <path d="M205 210 L205 182" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M205 196 Q192 188 188 176 Q202 180 205 192" fill="#22c55e"/>
+      <path d="M205 196 Q218 188 222 176 Q208 180 205 192" fill="#22c55e"/>
+      <circle cx="198" cy="182" r="9" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+      <circle cx="214" cy="176" r="9" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+      <path d="M198 174 l2 -4 M214 168 l2 -4" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- sunflower -->
+    <g>
+      <path d="M325 210 L325 168" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M325 196 Q310 190 306 178 Q320 182 325 192" fill="#22c55e"/>
+      <path d="M325 190 Q340 184 344 172 Q330 176 325 186" fill="#22c55e"/>
+      <g>
+        <circle cx="325" cy="152" r="16" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+        <circle cx="325" cy="152" r="8" fill="#78350f"/>
+        <g fill="#facc15">
+          <circle cx="325" cy="132" r="6"/><circle cx="325" cy="172" r="6"/>
+          <circle cx="305" cy="152" r="6"/><circle cx="345" cy="152" r="6"/>
+          <circle cx="311" cy="138" r="6"/><circle cx="339" cy="138" r="6"/>
+          <circle cx="311" cy="166" r="6"/><circle cx="339" cy="166" r="6"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <!-- watering can -->
+  <g transform="translate(28 108) rotate(-8)">
+    <path d="M8 28 L52 28 L52 62 Q52 70 44 70 L16 70 Q8 70 8 62 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+    <path d="M52 34 L78 22 L84 28 L58 44 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+    <path d="M78 22 L86 26" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="88" cy="28" r="5" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>
+    <path d="M14 28 Q14 14 30 14 L40 14" fill="none" stroke="#0369a1" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#38bdf8">
+      <circle cx="92" cy="48" r="3"/><circle cx="100" cy="58" r="3"/><circle cx="94" cy="68" r="3"/>
+    </g>
+    <g fill="#0ea5e9">
+      <circle cx="96" cy="52" r="2.5"/><circle cx="104" cy="62" r="2.5"/><circle cx="98" cy="72" r="2.5"/>
+    </g>
+  </g>
+  <!-- coins -->
+  <g>
+    <circle cx="368" cy="252" r="13" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+    <text x="368" y="257" text-anchor="middle" font-size="15" font-weight="bold" fill="#a16207" font-family="sans-serif">¢</text>
+    <circle cx="340" cy="262" r="13" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+    <text x="340" y="267" text-anchor="middle" font-size="15" font-weight="bold" fill="#a16207" font-family="sans-serif">¢</text>
+  </g>
+</svg>

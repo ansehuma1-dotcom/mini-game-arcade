@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot Machine — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Slot Machine free online: a three-reel play-money slot machine. Spin for 5 coins — three 7s pays 100, any other three of a kind pays 50, and any pair pays 10. No real money, just for fun.">
+<meta name="keywords" content="slot machine game, free slots game, play money slots, three reel slots, free arcade game">
+<meta property="og:title" content="Slot Machine — Mini Game Arcade">
+<meta property="og:description" content="Play Slot Machine free online: a three-reel play-money slot machine. Spin for 5 coins — three 7s pays 100, any other three of a kind pays 50, and any pair pays 10. No real money, just for fun.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/slot-machine.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/slot-machine.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="arcade">Arcade</p> <p class="tag" data-i18n="adults">Adults</p>
+  <h1>Slot Machine</h1>
+  <p data-i18n="slot_intro">Spin the three reels and match the symbols! You start with 100 play coins — no real money involved.</p>
+  <p data-i18n="slot_desc">A three-reel play-money slot machine. Spin for 5 coins — three 7s pays 100, any other three of a kind pays 50, and any pair pays 10.</p>
+  <div class="hud">
+    <span><span data-i18n="slot_coins">Coins:</span> <strong id="coins">100</strong></span>
+    <span><span data-i18n="slot_win">Last win:</span> <strong id="lastWin">0</strong></span>
+    <span><span data-i18n="slot_spins">Spins:</span> <strong id="spins">0</strong></span>
+    <span><span data-i18n="best">Best:</span> <strong id="best">100</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <div id="reels" style="display:flex;gap:12px;justify-content:center;margin:18px 0 6px">
+      <div class="reel" id="reel0" style="width:96px;height:110px;background:#fff;border:3px solid #b45309;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 8px rgba(0,0,0,.15)"></div>
+      <div class="reel" id="reel1" style="width:96px;height:110px;background:#fff;border:3px solid #b45309;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 8px rgba(0,0,0,.15)"></div>
+      <div class="reel" id="reel2" style="width:96px;height:110px;background:#fff;border:3px solid #b45309;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 8px rgba(0,0,0,.15)"></div>
+    </div>
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Press Spin or hit Space to play!</p>
+    <p class="muted" data-i18n="slot_playmoney">Play money only — no real money, no prizes, just for fun.</p>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn" id="spinBtn" type="button" data-i18n="slot_spin">Spin</button>
+      <button class="btn small hidden" id="refillBtn" type="button" data-i18n="slot_free">Get free coins</button>
+      <button class="btn small secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+    <p class="muted" style="margin-top:4px">Tap Spin, or press the Space key.</p>
+  </div>
+  <p class="muted" data-i18n="slot_how">How to play: press Spin or hit the Space key. Each spin costs 5 play coins. Three 7s wins 100 coins, any other three of a kind wins 50, and any pair wins 10. Out of coins? Tap “Get free coins” for a free refill to 100.</p>
+<script>
+(function(){
+  var coinsEl=document.getElementById('coins'),winEl=document.getElementById('lastWin'),
+      spinsEl=document.getElementById('spins'),bestEl=document.getElementById('best'),
+      status=document.getElementById('status'),
+      spinBtn=document.getElementById('spinBtn'),refillBtn=document.getElementById('refillBtn'),
+      restartBtn=document.getElementById('restartBtn');
+  var reelEls=[document.getElementById('reel0'),document.getElementById('reel1'),document.getElementById('reel2')];
+  var SYMBOLS=['cherry','lemon','bell','star','seven','diamond'];
+  var SPIN_COST=5,START_COINS=100;
+  var coins,spins,lastWin,best,spinning,reels,forcedReels,timers,timeouts;
+  timers=[];timeouts=[];
+  // English fallbacks for status lines (used until lang files load, and if a key is missing).
+  var EN={
+    slot_press:'Press Spin or hit Space to play!',
+    slot_win_jackpot:'JACKPOT! Three 7s — you won {n} coins!',
+    slot_win_three:'Three of a kind! You won {n} coins!',
+    slot_win_pair:'A pair! You won {n} coins!',
+    slot_nowin:'No win this time — spin again!',
+    slot_broke:'Out of coins! Tap “Get free coins” to keep playing.',
+    slot_refilled:'You got 100 free play coins. Good luck!'
+  };
+  function t(key,n){
+    var s=EN[key]||'';
+    if(window.MGA_T){
+      try{var v=window.MGA_T(key,n);if(v)s=v;}catch(e){}
+    }
+    return String(s).replace('{n}',n);
+  }
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  // Original symbol art, drawn as inline SVG (no emoji, no copied assets).
+  function sym(id){
+    var open='<svg viewBox="0 0 60 60" width="72" height="72" aria-hidden="true">';
+    var close='</svg>';
+    if(id==='cherry'){
+      return open+
+        '<path d="M24 26 Q30 6 46 8" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>'+
+        '<path d="M44 8 q10 -2 10 6 q-8 4 -10 -6" fill="#22c55e"/>'+
+        '<circle cx="22" cy="38" r="13" fill="#dc2626"/>'+
+        '<circle cx="41" cy="41" r="12" fill="#dc2626"/>'+
+        '<circle cx="18" cy="34" r="3.5" fill="#fca5a5"/>'+
+        '<circle cx="37" cy="37" r="3" fill="#fca5a5"/>'+close;
+    }
+    if(id==='lemon'){
+      return open+
+        '<ellipse cx="30" cy="32" rx="20" ry="14" fill="#facc15" transform="rotate(-18 30 32)"/>'+
+        '<circle cx="12" cy="42" r="3" fill="#eab308"/>'+
+        '<circle cx="48" cy="22" r="3" fill="#eab308"/>'+
+        '<path d="M46 20 q8 -6 6 2 q-6 4 -6 -2" fill="#22c55e"/>'+
+        '<ellipse cx="26" cy="28" rx="7" ry="4" fill="#fef08a" transform="rotate(-18 26 28)"/>'+close;
+    }
+    if(id==='bell'){
+      return open+
+        '<path d="M30 6 C20 18 14 26 14 38 L46 38 C46 26 40 18 30 6 Z" fill="#f59e0b"/>'+
+        '<rect x="12" y="38" width="36" height="6" rx="3" fill="#d97706"/>'+
+        '<circle cx="30" cy="50" r="5" fill="#b45309"/>'+
+        '<circle cx="24" cy="20" r="3" fill="#fde68a"/>'+close;
+    }
+    if(id==='star'){
+      return open+
+        '<polygon points="30,5 37,22 55,22.5 41,33.5 46,51 30,41 14,51 19,33.5 5,22.5 23,22" fill="#f59e0b" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>'+close;
+    }
+    if(id==='seven'){
+      return open+
+        '<text x="30" y="46" font-size="44" font-weight="800" text-anchor="middle" fill="#dc2626" font-family="sans-serif">7</text>'+close;
+    }
+    // diamond
+    return open+
+      '<polygon points="30,5 53,30 30,55 7,30" fill="#2563eb" stroke="#1e40af" stroke-width="2" stroke-linejoin="round"/>'+
+      '<polygon points="30,14 44,30 30,46 16,30" fill="#93c5fd"/>'+close;
+  }
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem('slotMachineBest'):null;
+      best=v?parseInt(v,10)||START_COINS:START_COINS;
+    }catch(e){best=START_COINS;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem('slotMachineBest',String(best));}catch(e){}
+  }
+  function updateHUD(){
+    coinsEl.textContent=coins;
+    winEl.textContent=lastWin;
+    spinsEl.textContent=spins;
+    bestEl.textContent=best;
+  }
+  function renderReels(){
+    for(var i=0;i<3;i++)reelEls[i].innerHTML=sym(reels[i]);
+  }
+  function randSym(){return SYMBOLS[Math.floor(Math.random()*SYMBOLS.length)];}
+  function payoutFor(r){
+    if(r[0]===r[1]&&r[1]===r[2])return r[0]==='seven'?100:50;
+    if(r[0]===r[1]||r[1]===r[2]||r[0]===r[2])return 10;
+    return 0;
+  }
+  function clearTimers(){
+    var i;
+    for(i=0;i<timers.length;i++)clearInterval(timers[i]);
+    for(i=0;i<timeouts.length;i++)clearTimeout(timeouts[i]);
+    timers=[];timeouts=[];
+  }
+  function settle(){
+    var win=payoutFor(reels);
+    lastWin=win;
+    coins+=win;
+    if(coins>best){best=coins;saveBest();}
+    if(win===100){status.textContent=t('slot_win_jackpot',win);beep(990,0.3);}
+    else if(win===50){status.textContent=t('slot_win_three',win);beep(880,0.25);}
+    else if(win===10){status.textContent=t('slot_win_pair',win);beep(660,0.2);}
+    else{status.textContent=t('slot_nowin');beep(180,0.25);}
+    if(coins<SPIN_COST){
+      refillBtn.classList.remove('hidden');
+      status.textContent=t('slot_broke');
+    }
+    updateHUD();
+  }
+  function spin(){
+    if(spinning)return;
+    if(coins<SPIN_COST){
+      refillBtn.classList.remove('hidden');
+      status.textContent=t('slot_broke');
+      updateHUD();
+      return;
+    }
+    coins-=SPIN_COST;
+    spins++;
+    var finalReels=forcedReels?forcedReels.slice():[randSym(),randSym(),randSym()];
+    var instant=!!forcedReels;
+    forcedReels=null;
+    beep(440,0.08);
+    if(instant){
+      // Test path: settle immediately so a harness can assert payouts.
+      reels=finalReels.slice();
+      renderReels();
+      settle();
+      return;
+    }
+    spinning=true;
+    spinBtn.disabled=true;
+    var stops=[350,600,850];
+    for(var i=0;i<3;i++){
+      (function(idx){
+        var iv=setInterval(function(){
+          reelEls[idx].innerHTML=sym(randSym());
+        },70);
+        timers.push(iv);
+        var to=setTimeout(function(){
+          clearInterval(iv);
+          reels[idx]=finalReels[idx];
+          reelEls[idx].innerHTML=sym(finalReels[idx]);
+          if(idx===2){
+            spinning=false;
+            spinBtn.disabled=false;
+            settle();
+          }
+        },stops[idx]);
+        timeouts.push(to);
+      })(i);
+    }
+    updateHUD();
+  }
+  function refill(){
+    if(coins>=SPIN_COST)return;
+    coins=START_COINS;
+    refillBtn.classList.add('hidden');
+    status.textContent=t('slot_refilled');
+    beep(660,0.15);
+    updateHUD();
+  }
+  function reset(){
+    clearTimers();
+    spinning=false;
+    spinBtn.disabled=false;
+    coins=START_COINS;
+    spins=0;
+    lastWin=0;
+    reels=['seven','cherry','lemon'];
+    renderReels();
+    refillBtn.classList.add('hidden');
+    status.textContent=t('slot_press');
+    updateHUD();
+  }
+  // controls
+  spinBtn.addEventListener('click',function(){spin();});
+  refillBtn.addEventListener('click',function(){refill();});
+  restartBtn.addEventListener('click',function(){reset();beep(660,0.1);});
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Spacebar'){
+      e.preventDefault();
+      spin();
+    }
+  });
+  loadBest();
+  reset();
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__slotTest={
+    state:function(){return {coins:coins,spins:spins,lastWin:lastWin,best:best,spinning:spinning,reels:reels.slice()};},
+    spin:spin,
+    reset:reset,
+    refill:refill,
+    payoutFor:payoutFor,
+    setReels:function(r){forcedReels=r.slice();}
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+<script src="lang-day17.js"></script>
+</body>
+</html>
