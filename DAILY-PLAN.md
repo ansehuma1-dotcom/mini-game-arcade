@@ -139,11 +139,11 @@ distinct from shipped Farm Merge).
 | 16 | Times Table Race | ✅ (LIVE 2026-12-03, commit 6133869c) |
 | 16 | Dog Runner | ✅ (LIVE 2026-12-03, commit 6133869c; card audience fixed to All Ages, commit aff35929) |
 | 16 | Domino Dash | ✅ (LIVE 2026-12-03, commit 6133869c) |
-| 17 | Piano Tiles | ☐ |
-| 17 | Word Ladder | ☐ |
-| 17 | Slot Machine | ☐ |
-| 17 | Garden Grow | ☐ |
-| 17 | Bike Race | ☐ |
+| 17 | Piano Tiles | ✅ (LIVE 2026-12-04, commit c83815df) |
+| 17 | Word Ladder | ✅ (LIVE 2026-12-04, commit c83815df) |
+| 17 | Slot Machine | ✅ (LIVE 2026-12-04, commit c83815df) |
+| 17 | Garden Grow | ✅ (LIVE 2026-12-04, commit c83815df) |
+| 17 | Bike Race | ✅ (LIVE 2026-12-04, commit c83815df) |
 | 18 | Tank Battle | ☐ |
 | 18 | Ghost Maze | ☐ |
 | 18 | Knight's Tour | ☐ |
@@ -168,6 +168,9 @@ distinct from shipped Farm Merge).
 2026-12-02 run (Day 15 — QUEUE 3 START): All 5 games LIVE. First push attempt died in a service restart (nothing landed — head still 21a8497e); second attempt also died in a restart; third attempt succeeded, commit a32fe8f5. Verified live signed-out: all 5 pages + 5 thumbnails + lang-day15.js 200, homepage 77 cards, sitemap 6× 2026-12-02. Live play-check PASSED all 7 checks (Space Shooter score 0→10 + restart; Fruit Merge merge 0→40 + restart; Typing Race "milk" 0→10, WPM 30 + restart; Ice Cream Shop serve coins 0→15 + restart; Car Parking drive + timer 60→51 + restart; Español nav translate + Words filter shows 6 incl. Typing Race). No new categories (Arcade/Puzzle/Words/Idle all existed). Builder harness totals: Shooter 12/12, Fruit Merge 13/13, Typing 62/62, Ice Cream 31/31, Car Parking 22/22. Site now at 77 games.
 
 2026-12-03 run (Day 16): All 5 games LIVE. Push attempts 1–3 died in service restarts (nothing landed — head stayed b7cc7d45); 4th attempt succeeded, commit 6133869c. Verified live signed-out: all 5 pages + 5 thumbnails + lang-day16.js 200, homepage 82 cards, sitemap 87 URLs (6× 2026-12-03). Live play-check PASSED: Zombie Runner score 0→186 (3 obstacles cleared, 30-pt gap) + restart (Lives back to 3, Best 186 kept); Snap Cards match Score 0→10, Pairs 1/6 + restart; Times Table Race 4×11=44 Score 0→10, Correct 1, Streak 1 + restart; Domino Dash placed 2–5 on left end Score 0→7, Dominoes left 7→6 + restart; Español nav + HUD translate; Runner filter shows 8 incl. both new runners. Fix found in verification: Dog Runner card said Kids while its game page says All Ages — card corrected to All Ages, commit aff35929. Kids filter showing 67 games is BY DESIGN (filter code: all-ages games always pass the audience filter; 47 all-ages + 20 kids = 67), not a defect. Builder harness totals: Zombie 19/19, Snap 23/23, Times 17/17, Dog 20/20, Domino 24/24. lang-day16.js: 29 keys × 11 languages. No new categories (Runner/Cards/Puzzle/Board all existed). Site now at 82 games.
+
+
+2026-12-04 run (Day 17): All 5 games LIVE. First push attempt died in a service restart (nothing landed — head stayed 5a011e83); manifest had to be recreated after /tmp was wiped by the restart; retry succeeded, commit c83815df. Verified live signed-out: all 5 pages + 5 thumbnails + lang-day17.js 200, homepage 87 cards, sitemap 92 URLs (6× 2026-12-04). Live play-check PASSED all checks (Piano Tiles score 0→10 + restart; Word Ladder CAT→COT step + restart; Slot Machine spin 100→95→105 pair win + restart; Garden Grow plant 20→15 coins + restart; Bike Race distance 0→49m + restart; Español nav translate; Words filter shows 7 incl. Word Ladder, Idle filter shows 7 incl. Garden Grow; Garden Grow card popup shows desc + Play button). Notes: Piano Tiles runs fast — the test browser needed a fast tap to score; Bike Race Restart auto-starts a new run (Distance 0 only momentary, same reset+start pattern as other games); in Español the Idle filter label and the homepage hint line stay English (pre-existing). Builder harness totals: Piano 17/17, Ladder 22/22, Slot 24/24, Garden 34/34, Bike 27/27 (124 total). lang-day17.js: 72 keys × 11 languages. No new categories (Arcade/Words/Idle/Racing all existed). Site now at 87 games.
 
 ## Daily run checklist
 1. Take the next FIVE (minimum) ☐ games in order; skip none, do not repeat a shipped game. If one fails its gate, publish the next game in the queue the same day to still reach 5 live games that day if possible; otherwise report the shortfall plainly.
