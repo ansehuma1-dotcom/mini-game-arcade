@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Smoothie Bar thumbnail">
+  <rect width="400" height="300" fill="#fef3c7"/>
+  <rect y="210" width="400" height="90" fill="#f59e0b"/>
+  <rect y="210" width="400" height="10" fill="#d97706"/>
+  <rect x="30" y="40" width="340" height="14" rx="7" fill="#fbbf24"/>
+  <circle cx="60" cy="47" r="5" fill="#f472b6"/>
+  <circle cx="200" cy="47" r="5" fill="#34d399"/>
+  <circle cx="340" cy="47" r="5" fill="#60a5fa"/>
+  <!-- Blender -->
+  <rect x="150" y="180" width="100" height="34" rx="6" fill="#475569"/>
+  <rect x="165" y="214" width="70" height="8" rx="4" fill="#334155"/>
+  <circle cx="200" cy="197" r="9" fill="#ef4444"/>
+  <circle cx="200" cy="197" r="4" fill="#fca5a5"/>
+  <path d="M160 180 L168 92 L232 92 L240 180 Z" fill="#bae6fd" opacity="0.85"/>
+  <path d="M162 180 L169 110 L231 110 L238 180 Z" fill="#f472b6"/>
+  <path d="M169 110 L172 92 L228 92 L231 110 Z" fill="#fbcfe8"/>
+  <path d="M168 92 L232 92 L228 78 L172 78 Z" fill="#334155"/>
+  <rect x="196" y="66" width="8" height="14" rx="3" fill="#334155"/>
+  <circle cx="176" cy="140" r="4" fill="#fff"/>
+  <circle cx="222" cy="155" r="3" fill="#fff"/>
+  <circle cx="200" cy="125" r="3" fill="#fff"/>
+  <!-- Smoothie glass 1 (pink strawberry) -->
+  <path d="M58 150 L66 214 L104 214 L112 150 Z" fill="#f9a8d4"/>
+  <rect x="54" y="146" width="62" height="10" rx="5" fill="#ec4899"/>
+  <path d="M58 150 L66 214 L104 214 L112 150 Z" fill="#f472b6" opacity="0.55"/>
+  <circle cx="85" cy="176" r="9" fill="#fff" opacity="0.5"/>
+  <path d="M104 148 q14 -4 12 -18" stroke="#f43f5e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="112" cy="128" r="10" fill="#ef4444"/>
+  <circle cx="109" cy="125" r="2" fill="#fca5a5"/>
+  <!-- Smoothie glass 2 (green kiwi) -->
+  <path d="M288 150 L296 214 L344 214 L352 150 Z" fill="#86efac"/>
+  <rect x="284" y="146" width="72" height="10" rx="5" fill="#22c55e"/>
+  <path d="M288 150 L296 214 L344 214 L352 150 Z" fill="#4ade80" opacity="0.55"/>
+  <circle cx="320" cy="176" r="9" fill="#fff" opacity="0.5"/>
+  <path d="M340 148 q14 -4 12 -18" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="348" cy="128" r="10" fill="#65a30d"/>
+  <circle cx="345" cy="125" r="3" fill="#d9f99d"/>
+  <!-- Fruit on the counter -->
+  <circle cx="140" cy="198" r="14" fill="#facc15"/>
+  <circle cx="140" cy="198" r="9" fill="#fde047"/>
+  <path d="M140 184 q4 -8 12 -8" stroke="#65a30d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="262" cy="200" r="13" fill="#fb923c"/>
+  <circle cx="258" cy="196" r="4" fill="#fed7aa"/>
+  <path d="M262 187 q4 -8 12 -8" stroke="#65a30d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Title -->
+  <text x="200" y="272" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#7c2d12">Smoothie Bar</text>
+</svg>
