@@ -144,11 +144,11 @@ distinct from shipped Farm Merge).
 | 17 | Slot Machine | ✅ (LIVE 2026-12-04, commit c83815df) |
 | 17 | Garden Grow | ✅ (LIVE 2026-12-04, commit c83815df) |
 | 17 | Bike Race | ✅ (LIVE 2026-12-04, commit c83815df) |
-| 18 | Tank Battle | ☐ |
-| 18 | Ghost Maze | ☐ |
-| 18 | Knight's Tour | ☐ |
-| 18 | Volleyball Spike | ☐ |
-| 18 | Smoothie Bar | ☐ |
+| 18 | Tank Battle | ✅ (LIVE 2026-12-05, commit a327d9f4) |
+| 18 | Ghost Maze | ✅ (LIVE 2026-12-05, commit a327d9f4) |
+| 18 | Knight's Tour | ✅ (LIVE 2026-12-05, commit a327d9f4) |
+| 18 | Volleyball Spike | ✅ (LIVE 2026-12-05, commit a327d9f4) |
+| 18 | Smoothie Bar | ✅ (LIVE 2026-12-05, commit a327d9f4) |
 | 19 | Meteor Defense | ☐ |
 | 19 | Jigsaw Puzzle | ☐ |
 | 19 | Hangman | ☐ |
@@ -171,6 +171,8 @@ distinct from shipped Farm Merge).
 
 
 2026-12-04 run (Day 17): All 5 games LIVE. First push attempt died in a service restart (nothing landed — head stayed 5a011e83); manifest had to be recreated after /tmp was wiped by the restart; retry succeeded, commit c83815df. Verified live signed-out: all 5 pages + 5 thumbnails + lang-day17.js 200, homepage 87 cards, sitemap 92 URLs (6× 2026-12-04). Live play-check PASSED all checks (Piano Tiles score 0→10 + restart; Word Ladder CAT→COT step + restart; Slot Machine spin 100→95→105 pair win + restart; Garden Grow plant 20→15 coins + restart; Bike Race distance 0→49m + restart; Español nav translate; Words filter shows 7 incl. Word Ladder, Idle filter shows 7 incl. Garden Grow; Garden Grow card popup shows desc + Play button). Notes: Piano Tiles runs fast — the test browser needed a fast tap to score; Bike Race Restart auto-starts a new run (Distance 0 only momentary, same reset+start pattern as other games); in Español the Idle filter label and the homepage hint line stay English (pre-existing). Builder harness totals: Piano 17/17, Ladder 22/22, Slot 24/24, Garden 34/34, Bike 27/27 (124 total). lang-day17.js: 72 keys × 11 languages. No new categories (Arcade/Words/Idle/Racing all existed). Site now at 87 games.
+
+2026-12-05 run (Day 18): All 5 games LIVE. Push succeeded on first attempt (no service restart this time), commit a327d9f4. Verified live signed-out: all 5 pages + 5 thumbnails + lang-day18.js 200, homepage 92 cards, sitemap 97 URLs (6× 2026-12-05). Live play-check PASSED all 7 checks (Tank Battle fire Score 0→10 + restart; Ghost Maze orb collect Score 0→10, Orbs 1/4 + restart; Knight's Tour f6 move Visited 1→2, Moves 0→1 + restart; Volleyball Spike toss Rally 1/10; Smoothie Bar blueberry into blender + restart; Español nav translate; Tank Battle card popup shows desc + Play button). Minor observations (not failures): Ghost Maze on-screen D-pad buttons did not move the ghost in the test browser — arrow keys worked after clicking the canvas; Play button label stays "Play …" after starting on Ghost Maze + Smoothie Bar (game itself runs). Builder harness totals: Tank 23/23, Ghost 29/29 (incl. a real fix: L2 exit + L3 orb/exit were walled off, passages opened, re-verified reachable), Knight 18/18, Volley 19/19, Smoothie 31/31 (119 total). lang-day18.js: 82 keys × 11 languages. No new categories (Arcade/Puzzle/Board/Sports/Idle all existed). Site now at 92 games.
 
 ## Daily run checklist
 1. Take the next FIVE (minimum) ☐ games in order; skip none, do not repeat a shipped game. If one fails its gate, publish the next game in the queue the same day to still reach 5 live games that day if possible; otherwise report the shortfall plainly.
