@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Train Builder game thumbnail">
+  <rect width="400" height="300" fill="#bae6fd"/>
+  <circle cx="344" cy="46" r="24" fill="#fde047"/>
+  <g fill="rgba(255,255,255,0.9)">
+    <circle cx="70" cy="48" r="15"/><circle cx="87" cy="52" r="11"/><circle cx="53" cy="52" r="11"/>
+    <circle cx="200" cy="36" r="13"/><circle cx="215" cy="40" r="9"/><circle cx="185" cy="40" r="9"/>
+  </g>
+  <rect x="0" y="196" width="400" height="104" fill="#86efac"/>
+  <rect x="0" y="196" width="400" height="8" fill="#16a34a"/>
+  <!-- station on the right -->
+  <rect x="312" y="118" width="72" height="78" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+  <path d="M306 120 L348 92 L390 120 Z" fill="#1e3a8a"/>
+  <rect x="336" y="150" width="24" height="46" fill="#1e3a8a"/>
+  <line x1="300" y1="196" x2="300" y2="96" stroke="#1f2937" stroke-width="4"/>
+  <path d="M300 96 L330 104 L300 112 Z" fill="#16a34a"/>
+  <!-- signal on the left -->
+  <line x1="52" y1="196" x2="52" y2="118" stroke="#1f2937" stroke-width="5"/>
+  <circle cx="52" cy="106" r="12" fill="#1f2937"/>
+  <circle cx="52" cy="106" r="6" fill="#22c55e"/>
+  <!-- curvy track -->
+  <path d="M-10 236 C 80 236, 110 170, 190 170 S 300 236, 410 236" fill="none" stroke="#78350f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-10 236 C 80 236, 110 170, 190 170 S 300 236, 410 236" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10"/>
+  <!-- little train riding the curve -->
+  <g transform="translate(128 138) rotate(-14)">
+    <rect x="0" y="0" width="46" height="30" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <rect x="30" y="-14" width="16" height="16" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <rect x="34" y="-10" width="8" height="8" fill="#bae6fd"/>
+    <rect x="8" y="8" width="12" height="10" rx="2" fill="#bae6fd" stroke="#7f1d1d" stroke-width="2"/>
+    <circle cx="12" cy="32" r="6" fill="#1f2937"/>
+    <circle cx="34" cy="32" r="6" fill="#1f2937"/>
+    <path d="M38 -14 L38 -24" stroke="#1f2937" stroke-width="3"/>
+    <circle cx="38" cy="-28" r="5" fill="rgba(255,255,255,0.85)"/>
+  </g>
+  <g transform="translate(84 158) rotate(-6)">
+    <rect x="0" y="0" width="38" height="26" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+    <circle cx="10" cy="28" r="5" fill="#1f2937"/>
+    <circle cx="28" cy="28" r="5" fill="#1f2937"/>
+  </g>
+  <g transform="translate(44 178) rotate(2)">
+    <rect x="0" y="0" width="34" height="24" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="3"/>
+    <circle cx="9" cy="26" r="5" fill="#1f2937"/>
+    <circle cx="25" cy="26" r="5" fill="#1f2937"/>
+  </g>
+  <!-- track tiles hint -->
+  <g>
+    <rect x="238" y="112" width="34" height="34" rx="6" fill="#fde68a" stroke="#000" stroke-width="2"/>
+    <path d="M243 129 H267" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+    <rect x="282" y="112" width="34" height="34" rx="6" fill="#fde68a" stroke="#000" stroke-width="2"/>
+    <path d="M299 117 Q299 129 311 129" stroke="#78350f" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

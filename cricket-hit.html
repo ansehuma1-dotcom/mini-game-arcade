@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cricket Hit — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Cricket Hit free online: a timing batting game. Time your shot as the ball comes down the pitch — perfect timing smashes 6 runs, good timing 4. 10 balls, 3 wickets. How big can you score?">
+<meta name="keywords" content="cricket game, cricket hit game, timing game, batting game, free arcade game, sports game">
+<meta property="og:title" content="Cricket Hit — Mini Game Arcade">
+<meta property="og:description" content="Play Cricket Hit free online: a timing batting game. Time your shot as the ball comes down the pitch — perfect timing smashes 6 runs, good timing 4. 10 balls, 3 wickets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/cricket-hit.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/cricket-hit.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="sports">Sports</p> <p class="tag" data-i18n="all_ages">All Ages</p>
+  <h1>Cricket Hit</h1>
+  <p data-i18n="cricket_intro">Time your shot like a pro! Hit the ball at the perfect moment to smash sixes — but miss and you lose a wicket.</p>
+  <p data-i18n="cricket_desc">A timing batting game: the bowler bowls 10 balls at you. Tap HIT when the ball reaches the hitting zone — perfect timing scores 6 runs, good timing 4, a glancing hit 1. Miss and you lose a wicket. You have 3 wickets.</p>
+  <div class="hud">
+    <span><span data-i18n="score">Score:</span> <strong id="score">0</strong></span>
+    <span><span data-i18n="cricket_balls">Balls:</span> <strong id="balls">0/10</strong></span>
+    <span><span data-i18n="cricket_wickets">Wickets:</span> <strong id="wickets">0/3</strong></span>
+    <span><span data-i18n="best">Best:</span> <strong id="best">0</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Press Play to start!</p>
+    <canvas id="game" width="400" height="500" aria-label="Cricket Hit game area" style="max-width:400px;height:auto;border:2px solid #000;border-radius:16px;touch-action:none"></canvas>
+    <p style="margin-top:12px">
+      <button class="btn" id="hitBtn" type="button" data-i18n="cricket_hit" style="font-size:1.6rem;padding:18px 48px">🏏 HIT!</button>
+    </p>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn small" id="playBtn" type="button" data-i18n="play_cricket">Play Cricket Hit</button>
+      <button class="btn small secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="cricket_how">How to play: press Play, watch the ball come down the pitch, and tap the big HIT button, tap the pitch, or press Space just as the ball reaches the coloured hitting zone. Perfect timing (centre) scores 6 runs, good timing 4 runs, a glancing hit 1 run. Miss the ball or let it pass and you lose a wicket — 3 wickets and the innings is over. 10 balls per innings; beat your best score!</p>
+<script>
+(function(){
+  var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+  var scoreEl=document.getElementById('score'),ballsEl=document.getElementById('balls'),
+      wicketsEl=document.getElementById('wickets'),bestEl=document.getElementById('best'),
+      status=document.getElementById('status');
+  var W=400,H=500;
+  var MAX_BALLS=10,MAX_WICKETS=3,BEST_KEY='cricketHitBest';
+  var HIT_Y=415,PERFECT_R=12,GOOD_R=30,EDGE_R=55;
+  var BALL_START_Y=64,BALL_END_Y=472;
+  var T_EN={
+    cricket_balls:"Balls:",
+    cricket_desc:"A timing batting game: the bowler bowls 10 balls at you. Tap HIT when the ball reaches the hitting zone — perfect timing scores 6 runs, good timing 4, a glancing hit 1. Miss and you lose a wicket. You have 3 wickets.",
+    cricket_go:"Get ready… the bowler is running in!",
+    cricket_good:"Great hit! FOUR! +4 runs!",
+    cricket_hit:"🏏 HIT!",
+    cricket_how:"How to play: press Play, watch the ball come down the pitch, and tap the big HIT button, tap the pitch, or press Space just as the ball reaches the coloured hitting zone. Perfect timing (centre) scores 6 runs, good timing 4 runs, a glancing hit 1 run. Miss the ball or let it pass and you lose a wicket — 3 wickets and the innings is over. 10 balls per innings; beat your best score!",
+    cricket_innings:"Innings over! You scored {n} runs.",
+    cricket_intro:"Time your shot like a pro! Hit the ball at the perfect moment to smash sixes — but miss and you lose a wicket.",
+    cricket_miss:"Missed it! No run.",
+    cricket_newbest:"New best score!",
+    cricket_next:"Ball {n} of 10 — watch the ball and hit at the right moment!",
+    cricket_out:"OUT! Bowled — wicket {n} of 3.",
+    cricket_perfect:"PERFECT! SIX! +6 runs!",
+    cricket_press:"Press Play to start!",
+    cricket_single:"Good contact — 1 run.",
+    cricket_wickets:"Wickets:",
+    play_cricket:"Play Cricket Hit"
+  };
+  function t(k,n){
+    if(window.MGA_T){try{var s=window.MGA_T(k,n);if(s)return s;}catch(e){}}
+    var s=T_EN[k]||'';
+    return (typeof n!=='undefined')?s.replace('{n}',n):s;
+  }
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  var runs,balls,wickets,best,running,over,phase,ballY,ballSpeed,pauseIn,swing;
+  // phase: 'idle' | 'bowling' | 'pause'; swing counts down the bat-swing animation.
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem(BEST_KEY):null;
+      best=v?parseInt(v,10)||0:0;
+    }catch(e){best=0;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+  }
+  function ballSpeedFor(){
+    // The marker (ball) gets a little faster with every ball bowled.
+    return 3.6+balls*0.28;
+  }
+  function updateHUD(){
+    scoreEl.textContent=runs;
+    ballsEl.textContent=balls+'/'+MAX_BALLS;
+    wicketsEl.textContent=wickets+'/'+MAX_WICKETS;
+    bestEl.textContent=best;
+  }
+  function reset(){
+    runs=0;balls=0;wickets=0;
+    running=false;over=false;phase='idle';
+    ballY=BALL_START_Y;ballSpeed=ballSpeedFor();pauseIn=0;swing=0;
+    updateHUD();
+    status.textContent=t('cricket_press');
+    draw();
+  }
+  function start(){
+    if(over)reset();
+    if(running)return;
+    running=true;
+    status.textContent=t('cricket_go');
+    beep(660,0.1);
+    newBall();
+  }
+  function newBall(){
+    ballY=BALL_START_Y;
+    ballSpeed=ballSpeedFor();
+    phase='bowling';
+    status.textContent=t('cricket_next',balls+1);
+  }
+  function resolveBall(result){
+    balls++;
+    if(result==='perfect'){runs+=6;status.textContent=t('cricket_perfect');beep(990,0.15);}
+    else if(result==='good'){runs+=4;status.textContent=t('cricket_good');beep(880,0.15);}
+    else if(result==='single'){runs+=1;status.textContent=t('cricket_single');beep(760,0.12);}
+    else{
+      wickets++;
+      if(wickets>=MAX_WICKETS){status.textContent=t('cricket_out',wickets);beep(140,0.3);}
+      else{status.textContent=t('cricket_miss');beep(160,0.25);}
+    }
+    swing=14;
+    if(wickets>=MAX_WICKETS||balls>=MAX_BALLS){
+      inningsOver();
+    }else{
+      phase='pause';
+      pauseIn=55;
+    }
+    updateHUD();
+  }
+  function hit(){
+    if(!running||over||phase!=='bowling')return false;
+    var d=Math.abs(ballY-HIT_Y);
+    if(d<=PERFECT_R)resolveBall('perfect');
+    else if(d<=GOOD_R)resolveBall('good');
+    else if(d<=EDGE_R)resolveBall('single');
+    else resolveBall('miss');
+    return true;
+  }
+  function inningsOver(){
+    over=true;running=false;phase='idle';
+    var isNew=runs>best;
+    if(isNew){best=runs;saveBest();}
+    status.textContent=t('cricket_innings',runs)+(isNew?' '+t('cricket_newbest'):'');
+    beep(220,0.5);
+    updateHUD();
+  }
+  function step(){
+    if(!running||over){
+      if(swing>0){swing--;draw();}
+      return;
+    }
+    if(phase==='bowling'){
+      ballY+=ballSpeed;
+      if(ballY>=BALL_END_Y)resolveBall('miss');
+    }else if(phase==='pause'){
+      pauseIn--;
+      if(pauseIn<=0)newBall();
+    }
+    if(swing>0)swing--;
+    draw();
+  }
+  function drawStumps(x,y){
+    ctx.fillStyle='#facc15';
+    ctx.fillRect(x-9,y,4,18);
+    ctx.fillRect(x-2,y,4,18);
+    ctx.fillRect(x+5,y,4,18);
+    ctx.fillRect(x-9,y-3,22,3);
+  }
+  function drawPerson(x,y,shirt,skin){
+    // Simple player: head, body, legs.
+    ctx.fillStyle=skin;
+    ctx.beginPath();ctx.arc(x,y-26,11,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=shirt;
+    ctx.fillRect(x-10,y-16,20,26);
+    ctx.fillStyle='#1f2937';
+    ctx.fillRect(x-9,y+10,7,16);
+    ctx.fillRect(x+2,y+10,7,16);
+  }
+  function draw(){
+    // Outfield with mowing stripes.
+    ctx.fillStyle='#4c9a4c';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#57a657';
+    for(var s=0;s<5;s++){ctx.fillRect(0,s*100,W,50);}
+    // Pitch strip.
+    ctx.fillStyle='#d9b380';ctx.fillRect(150,40,100,430);
+    ctx.fillStyle='#c9a06e';ctx.fillRect(150,40,100,14);
+    // Crease lines.
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(150,84);ctx.lineTo(250,84);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(150,448);ctx.lineTo(250,448);ctx.stroke();
+    // Hitting zones across the pitch (edge / good / perfect).
+    ctx.fillStyle='rgba(253,230,138,0.55)';
+    ctx.fillRect(150,HIT_Y-EDGE_R,100,EDGE_R*2);
+    ctx.fillStyle='rgba(252,211,77,0.75)';
+    ctx.fillRect(150,HIT_Y-GOOD_R,100,GOOD_R*2);
+    ctx.fillStyle='rgba(34,197,94,0.85)';
+    ctx.fillRect(150,HIT_Y-PERFECT_R,100,PERFECT_R*2);
+    // Stumps at both ends.
+    drawStumps(200,64);
+    drawStumps(200,430);
+    // Bowler at the top, batsman at the bottom.
+    drawPerson(200,120,'#dc2626','#f2c89b');
+    drawPerson(200,462,'#2563eb','#f2c89b');
+    // Bat: swings up when a shot has just been played.
+    ctx.save();
+    ctx.translate(214,452);
+    ctx.rotate(swing>0?-1.1:-0.35);
+    ctx.fillStyle='#b45309';
+    ctx.fillRect(-4,-6,9,44);
+    ctx.fillStyle='#92400e';
+    ctx.fillRect(-4,-14,9,10);
+    ctx.restore();
+    // Ball, when a ball is live or waiting.
+    if(phase==='bowling'||phase==='pause'){
+      ctx.fillStyle='rgba(0,0,0,0.25)';
+      ctx.beginPath();ctx.ellipse(200,ballY+10,10,4,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#dc2626';
+      ctx.beginPath();ctx.arc(200,ballY,9,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(200,ballY,5,0.6,2.4);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,0.7)';
+      ctx.beginPath();ctx.arc(197,ballY-3,2.5,0,Math.PI*2);ctx.fill();
+    }
+    if(!running&&!over){
+      ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(30,190,340,80);
+      ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+      ctx.fillText(t('cricket_press'),200,222);
+      ctx.font='16px sans-serif';
+      ctx.fillText(t('cricket_go'),200,248);
+    }
+    if(over){
+      ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(30,180,340,90);
+      ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.textAlign='center';
+      ctx.fillText(t('cricket_innings',runs),200,216);
+      ctx.font='16px sans-serif';
+      ctx.fillText(t('cricket_press'),200,246);
+    }
+  }
+  function loop(){
+    step();
+    requestAnimationFrame(loop);
+  }
+  // controls
+  document.getElementById('playBtn').addEventListener('click',function(){start();});
+  document.getElementById('restartBtn').addEventListener('click',function(){reset();start();});
+  document.getElementById('hitBtn').addEventListener('pointerdown',function(e){if(e.preventDefault)e.preventDefault();hit();});
+  canvas.addEventListener('pointerdown',function(e){if(e.preventDefault)e.preventDefault();hit();});
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k===' '){hit();if(e.preventDefault)e.preventDefault();}
+    else if(k==='Enter'){if(over){reset();start();}else if(!running){start();}}
+  });
+  loadBest();
+  reset();
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(loop);
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__cricketTest={
+    state:function(){return {runs:runs,balls:balls,wickets:wickets,best:best,running:running,over:over,phase:phase,ballY:ballY,ballSpeed:ballSpeed};},
+    start:start,
+    reset:reset,
+    step:step,
+    hit:hit,
+    newBall:newBall,
+    setMarker:function(y){ballY=y;},
+    draw:draw
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+<script src="lang-day17.js"></script>
+<script src="lang-day18.js"></script>
+<script src="lang-day19.js"></script>
+</body>
+</html>

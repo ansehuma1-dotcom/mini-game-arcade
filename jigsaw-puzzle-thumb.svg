@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Jigsaw Puzzle thumbnail">
+  <rect width="400" height="300" fill="#7ec8f7"/>
+  <!-- sun -->
+  <circle cx="330" cy="52" r="30" fill="#ffd93b"/>
+  <g stroke="#ffd93b" stroke-width="5" stroke-linecap="round">
+    <line x1="330" y1="8" x2="330" y2="16"/><line x1="330" y1="88" x2="330" y2="96"/>
+    <line x1="286" y1="52" x2="294" y2="52"/><line x1="366" y1="52" x2="374" y2="52"/>
+  </g>
+  <!-- clouds -->
+  <g fill="#ffffff">
+    <circle cx="70" cy="48" r="18"/><circle cx="88" cy="42" r="14"/><circle cx="52" cy="44" r="13"/>
+    <circle cx="210" cy="34" r="14"/><circle cx="224" cy="30" r="11"/><circle cx="196" cy="32" r="10"/>
+  </g>
+  <!-- hills -->
+  <circle cx="90" cy="330" r="150" fill="#7bc96f"/>
+  <circle cx="340" cy="340" r="160" fill="#5db35a"/>
+  <!-- jigsaw board: 3x3 pieces of the landscape, one lifted -->
+  <g stroke="#ffffff" stroke-width="4">
+    <!-- row 1 -->
+    <path d="M 110 90 h 60 v 60 h -60 Z" fill="#7ec8f7"/>
+    <path d="M 170 90 h 60 v 60 h -60 Z" fill="#7ec8f7"/>
+    <path d="M 230 90 h 60 v 60 h -60 Z" fill="#ffd93b"/>
+    <!-- row 2 -->
+    <path d="M 110 150 h 60 v 60 h -60 Z" fill="#ffb703"/>
+    <path d="M 170 150 h 60 v 60 h -60 Z" fill="#2f9e44"/>
+    <path d="M 230 150 h 60 v 60 h -60 Z" fill="#4aa8dd"/>
+    <!-- row 3 -->
+    <path d="M 110 210 h 60 v 60 h -60 Z" fill="#8ed081"/>
+    <path d="M 170 210 h 60 v 60 h -60 Z" fill="#f4d58d"/>
+    <path d="M 230 210 h 60 v 60 h -60 Z" fill="#5db35a"/>
+  </g>
+  <!-- house roof tab on middle-left piece -->
+  <path d="M 118 168 L 140 150 L 162 168 Z" fill="#e4572e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <!-- tree blob on middle piece -->
+  <circle cx="200" cy="176" r="16" fill="#2f9e44" stroke="#ffffff" stroke-width="3"/>
+  <!-- pond curve on middle-right piece -->
+  <path d="M 240 192 Q 260 178 280 192" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- lifted corner piece (bottom-right), raised and tilted -->
+  <g transform="translate(296,196) rotate(8)">
+    <rect x="-34" y="-34" width="68" height="68" rx="6" fill="#5db35a" stroke="#ffffff" stroke-width="4"/>
+    <circle cx="0" cy="-6" r="14" fill="#2f9e44" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="-10" cy="16" r="5" fill="#ff6b9d"/>
+    <circle cx="12" cy="18" r="5" fill="#ffd93b"/>
+    <ellipse cx="0" cy="40" rx="34" ry="7" fill="#000000" opacity="0.18"/>
+  </g>
+  <!-- soft shadow under the board -->
+  <rect x="104" y="276" width="192" height="8" rx="4" fill="#000000" opacity="0.12"/>
+</svg>

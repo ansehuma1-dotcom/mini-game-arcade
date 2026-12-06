@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteor Defense — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Meteor Defense free online: defend the ground from falling meteors. Move your cannon, blast meteors out of the sky for 10 points each — a meteor that hits the ground costs 1 life, and you have 3.">
+<meta name="keywords" content="meteor defense game, meteor game, arcade shooter, free arcade game, cannon game">
+<meta property="og:title" content="Meteor Defense — Mini Game Arcade">
+<meta property="og:description" content="Play Meteor Defense free online: defend the ground from falling meteors. Move your cannon, blast meteors out of the sky for 10 points each — a meteor that hits the ground costs 1 life, and you have 3.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/meteor-defense.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/meteor-defense.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="arcade">Arcade</p> <p class="tag" data-i18n="all_ages">All Ages</p>
+  <h1>Meteor Defense</h1>
+  <p data-i18n="meteor_intro">Meteors are falling from the night sky! Move your cannon, blast them out of the sky, and protect the ground — you have 3 lives.</p>
+  <p data-i18n="meteor_desc">Defend the ground from falling meteors! Blast them out of the sky for 10 points each — a meteor that hits the ground costs 1 life, and you have 3.</p>
+  <div class="hud">
+    <span><span data-i18n="score">Score:</span> <strong id="score">0</strong></span>
+    <span><span data-i18n="meteor_meteors">Meteors:</span> <strong id="meteors">0</strong></span>
+    <span><span data-i18n="lives">Lives:</span> <strong id="lives">3</strong></span>
+    <span><span data-i18n="best">Best:</span> <strong id="best">0</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Press Play to start!</p>
+    <canvas id="game" width="400" height="500" aria-label="Meteor Defense game area" style="max-width:400px;height:auto;border:2px solid #000;border-radius:16px;touch-action:none"></canvas>
+    <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center">
+      <span style="display:grid;grid-template-columns:repeat(2,52px);gap:6px;justify-items:center">
+        <button class="btn" id="leftBtn" type="button" aria-label="Move left" style="font-size:1.3rem;padding:8px 0;width:52px">◀</button>
+        <button class="btn" id="rightBtn" type="button" aria-label="Move right" style="font-size:1.3rem;padding:8px 0;width:52px">▶</button>
+      </span>
+      <button class="btn" id="fireBtn" type="button" data-i18n="meteor_fire" style="font-size:1.2rem;padding:16px 26px">Fire</button>
+    </p>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn small" id="playBtn" type="button" data-i18n="play_meteor">Play Meteor Defense</button>
+      <button class="btn small secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="meteor_how">How to play: move the cannon with Arrow keys or A and D, fire with Space, or use the on-screen ◀ ▶ buttons and the Fire button. Tap the upper sky to fire, or tap the ground to move the cannon there. Destroy meteors for 10 points each — a meteor hitting the ground costs 1 life, and you have 3. Meteors fall faster as your score grows!</p>
+<script>
+(function(){
+  var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+  var scoreEl=document.getElementById('score'),meteorsEl=document.getElementById('meteors'),
+      livesEl=document.getElementById('lives'),bestEl=document.getElementById('best'),
+      status=document.getElementById('status');
+  var W=400,H=500,GROUND_Y=H-16;
+  var MAX_LIVES=3,KILL_POINTS=10,BEST_KEY='meteorDefenseBest';
+  var T_EN={
+    play_meteor:"Play Meteor Defense",
+    meteor_desc:"Defend the ground from falling meteors! Blast them out of the sky for 10 points each — a meteor that hits the ground costs 1 life, and you have 3.",
+    meteor_destroyed:"Meteor destroyed! +10 points.",
+    meteor_fire:"Fire",
+    meteor_gameover:"Game Over",
+    meteor_go:"Go! Defend the ground!",
+    meteor_hit:"Meteor hit the ground! {n} lives left — keep defending!",
+    meteor_how:"How to play: move the cannon with Arrow keys or A and D, fire with Space, or use the on-screen ◀ ▶ buttons and the Fire button. Tap the upper sky to fire, or tap the ground to move the cannon there. Destroy meteors for 10 points each — a meteor hitting the ground costs 1 life, and you have 3. Meteors fall faster as your score grows!",
+    meteor_intro:"Meteors are falling from the night sky! Move your cannon, blast them out of the sky, and protect the ground — you have 3 lives.",
+    meteor_meteors:"Meteors:",
+    meteor_newbest:"New best score!",
+    meteor_over:"Game over! You scored {n} points.",
+    meteor_press:"Press Play to start!"
+  };
+  function t(k,n){
+    if(window.MGA_T){try{var s=window.MGA_T(k,n);if(s)return s;}catch(e){}}
+    var s=T_EN[k]||'';
+    return (typeof n!=='undefined')?s.replace('{n}',n):s;
+  }
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  var cannon,meteors,bullets,parts,stars;
+  var score,lives,best,destroyed,running,over,frames,spawnIn,fireCd;
+  var keys={left:false,right:false};
+  var tapTarget=null;
+  function makeStars(){
+    stars=[];
+    for(var i=0;i<42;i++){
+      stars.push({x:Math.random()*W,y:Math.random()*(GROUND_Y-60),r:0.6+Math.random()*1.4,tw:Math.random()*Math.PI*2});
+    }
+  }
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem(BEST_KEY):null;
+      best=v?parseInt(v,10)||0:0;
+    }catch(e){best=0;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+  }
+  function difficulty(){
+    return {
+      maxMeteors:Math.min(2+Math.floor(score/60),6),
+      meteorSpeed:Math.min(1.3+score*0.004,3.8),
+      spawnEvery:Math.max(45,110-Math.floor(score/50)*8)
+    };
+  }
+  function updateHUD(){
+    scoreEl.textContent=score;
+    meteorsEl.textContent=destroyed;
+    livesEl.textContent=lives;
+    bestEl.textContent=best;
+  }
+  function reset(){
+    cannon={x:W/2,y:GROUND_Y-12,speed:5};
+    meteors=[];bullets=[];parts=[];
+    score=0;lives=MAX_LIVES;destroyed=0;
+    running=false;over=false;frames=0;spawnIn=80;fireCd=0;
+    keys={left:false,right:false};
+    tapTarget=null;
+    updateHUD();
+    status.textContent=t('meteor_press');
+    draw();
+  }
+  function start(){
+    if(over)reset();
+    if(running)return;
+    running=true;
+    status.textContent=t('meteor_go');
+    beep(660,0.1);
+  }
+  function spawnMeteor(x,y,speed,r){
+    var d=difficulty();
+    var m={
+      x:(typeof x==='number')?x:20+Math.random()*(W-40),
+      y:(typeof y==='number')?y:-20,
+      r:(typeof r==='number')?r:12+Math.random()*8,
+      speed:(typeof speed==='number')?speed:d.meteorSpeed*(0.8+Math.random()*0.5),
+      vx:(Math.random()-0.5)*0.8
+    };
+    meteors.push(m);
+    return m;
+  }
+  function fire(){
+    if(!running||over||fireCd>0)return false;
+    fireCd=18;
+    bullets.push({x:cannon.x,y:cannon.y-26,dy:-8});
+    beep(880,0.08);
+    return true;
+  }
+  function explode(x,y,color,n){
+    for(var i=0;i<(n||12);i++){
+      var a=Math.random()*Math.PI*2,sp=1+Math.random()*2.5;
+      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:20,color:color});
+    }
+  }
+  function groundHit(m){
+    lives--;
+    explode(m.x,GROUND_Y,'#9ca3af',10);
+    beep(140,0.3);
+    if(lives<=0){
+      gameOver();
+    }else{
+      status.textContent=t('meteor_hit',lives);
+    }
+    updateHUD();
+  }
+  function gameOver(){
+    over=true;running=false;
+    var isNew=score>best;
+    if(isNew){best=score;saveBest();}
+    status.textContent=t('meteor_over',score)+(isNew?' '+t('meteor_newbest'):'');
+    beep(220,0.5);
+    updateHUD();
+  }
+  function dist(ax,ay,bx,by){var dx=ax-bx,dy=ay-by;return Math.sqrt(dx*dx+dy*dy);}
+  function step(){
+    if(!running||over)return;
+    frames++;
+    var d=difficulty();
+    // Cannon movement: keyboard / on-screen buttons, else tap-to-move target.
+    if(keys.left){cannon.x-=cannon.speed;tapTarget=null;}
+    if(keys.right){cannon.x+=cannon.speed;tapTarget=null;}
+    if(!keys.left&&!keys.right&&tapTarget!==null){
+      var dx=tapTarget-cannon.x;
+      if(Math.abs(dx)<5){tapTarget=null;}
+      else cannon.x+=Math.sign(dx)*cannon.speed;
+    }
+    if(cannon.x<26)cannon.x=26;
+    if(cannon.x>W-26)cannon.x=W-26;
+    if(fireCd>0)fireCd--;
+    // Spawn meteors, up to the difficulty cap.
+    spawnIn--;
+    if(spawnIn<=0){
+      if(meteors.length<d.maxMeteors)spawnMeteor();
+      spawnIn=d.spawnEvery;
+    }
+    // Meteors fall; one reaching the ground costs a life.
+    for(var i=meteors.length-1;i>=0;i--){
+      var m=meteors[i];
+      m.y+=m.speed;
+      m.x+=m.vx;
+      if(m.x<m.r){m.x=m.r;m.vx=Math.abs(m.vx);}
+      if(m.x>W-m.r){m.x=W-m.r;m.vx=-Math.abs(m.vx);}
+      if(m.y+m.r>=GROUND_Y){
+        meteors.splice(i,1);
+        groundHit(m);
+        if(over)return;
+      }
+    }
+    // Bullets fly up and blast meteors.
+    for(var j=bullets.length-1;j>=0;j--){
+      var b=bullets[j];
+      b.y+=b.dy;
+      if(b.y<-10){bullets.splice(j,1);continue;}
+      var hit=false;
+      for(var k=meteors.length-1;k>=0;k--){
+        if(dist(b.x,b.y,meteors[k].x,meteors[k].y)<meteors[k].r+5){
+          explode(meteors[k].x,meteors[k].y,'#f97316',14);
+          meteors.splice(k,1);
+          bullets.splice(j,1);
+          score+=KILL_POINTS;
+          destroyed++;
+          status.textContent=t('meteor_destroyed');
+          beep(200,0.2);
+          updateHUD();
+          hit=true;
+          break;
+        }
+      }
+      if(hit)continue;
+    }
+    // Explosion / dust particles.
+    for(var p=parts.length-1;p>=0;p--){
+      parts[p].x+=parts[p].vx;parts[p].y+=parts[p].vy;parts[p].life--;
+      if(parts[p].life<=0)parts.splice(p,1);
+    }
+    updateHUD();
+    draw();
+  }
+  function drawMeteor(x,y,r){
+    // Fire trail above the falling rock.
+    var grad=ctx.createLinearGradient(x,y-r-26,x,y);
+    grad.addColorStop(0,'rgba(249,115,22,0)');
+    grad.addColorStop(1,'rgba(249,115,22,0.85)');
+    ctx.fillStyle=grad;
+    ctx.beginPath();
+    ctx.moveTo(x-r*0.55,y-r*0.4);
+    ctx.lineTo(x,y-r-26);
+    ctx.lineTo(x+r*0.55,y-r*0.4);
+    ctx.closePath();
+    ctx.fill();
+    // Rocky body with craters.
+    ctx.fillStyle='#78716c';
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#57534e';
+    ctx.beginPath();ctx.arc(x-r*0.3,y-r*0.2,r*0.28,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+r*0.35,y+r*0.25,r*0.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#f97316';
+    ctx.beginPath();ctx.arc(x,y+r*0.55,r*0.35,0,Math.PI*2);ctx.fill();
+  }
+  function drawCannon(){
+    ctx.save();
+    ctx.translate(cannon.x,cannon.y);
+    // Barrel.
+    ctx.fillStyle='#374151';
+    ctx.fillRect(-4,-30,8,26);
+    ctx.fillStyle='#1f2937';
+    ctx.fillRect(-5,-32,10,6);
+    // Base.
+    ctx.fillStyle='#16a34a';
+    ctx.beginPath();ctx.arc(0,-4,16,Math.PI,0);ctx.fill();
+    ctx.fillRect(-16,-6,32,8);
+    // Wheels.
+    ctx.fillStyle='#14532d';
+    ctx.beginPath();ctx.arc(-11,4,6,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(11,4,6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#d1d5db';
+    ctx.beginPath();ctx.arc(-11,4,2,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(11,4,2,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+  function draw(){
+    // Night sky.
+    var sky=ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,'#0f172a');
+    sky.addColorStop(0.7,'#1e1b4b');
+    sky.addColorStop(1,'#312e81');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    // Twinkling stars.
+    for(var s=0;s<stars.length;s++){
+      var st=stars[s];
+      ctx.fillStyle='rgba(255,255,255,'+(0.4+0.6*Math.abs(Math.sin(frames/30+st.tw)))+')';
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fill();
+    }
+    // Moon.
+    ctx.fillStyle='#fde68a';
+    ctx.beginPath();ctx.arc(340,60,22,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fcd34d';
+    ctx.beginPath();ctx.arc(332,54,5,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(348,68,4,0,Math.PI*2);ctx.fill();
+    // Ground.
+    ctx.fillStyle='#365314';
+    ctx.fillRect(0,GROUND_Y,W,H-GROUND_Y);
+    ctx.fillStyle='#4d7c0f';
+    ctx.fillRect(0,GROUND_Y,W,4);
+    // Explosion / dust particles.
+    for(var i=0;i<parts.length;i++){
+      var pt=parts[i];
+      ctx.fillStyle=pt.color;
+      ctx.beginPath();ctx.arc(pt.x,pt.y,Math.max(1,pt.life/3),0,Math.PI*2);ctx.fill();
+    }
+    // Meteors.
+    for(var j=0;j<meteors.length;j++){
+      drawMeteor(meteors[j].x,meteors[j].y,meteors[j].r);
+    }
+    // Cannon.
+    drawCannon();
+    // Bullets.
+    ctx.fillStyle='#facc15';
+    for(var k=0;k<bullets.length;k++){
+      ctx.beginPath();ctx.arc(bullets[k].x,bullets[k].y,4,0,Math.PI*2);ctx.fill();
+    }
+    if(!running&&!over){
+      ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(30,190,340,80);
+      ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+      ctx.fillText(t('meteor_press'),200,222);
+      ctx.font='16px sans-serif';
+      ctx.fillText(t('meteor_go'),200,248);
+    }
+    if(over){
+      ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(30,180,340,90);
+      ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.textAlign='center';
+      ctx.fillText(t('meteor_gameover'),200,216);
+      ctx.font='16px sans-serif';
+      ctx.fillText(t('meteor_over',score),200,246);
+    }
+  }
+  function loop(){
+    step();
+    requestAnimationFrame(loop);
+  }
+  function bindHold(el,dir){
+    if(!el)return;
+    el.addEventListener('pointerdown',function(e){if(e.preventDefault)e.preventDefault();keys[dir]=true;});
+    el.addEventListener('pointerup',function(){keys[dir]=false;});
+    el.addEventListener('pointerleave',function(){keys[dir]=false;});
+    el.addEventListener('pointercancel',function(){keys[dir]=false;});
+  }
+  // controls
+  document.getElementById('playBtn').addEventListener('click',function(){start();});
+  document.getElementById('restartBtn').addEventListener('click',function(){reset();start();});
+  bindHold(document.getElementById('leftBtn'),'left');
+  bindHold(document.getElementById('rightBtn'),'right');
+  document.getElementById('fireBtn').addEventListener('pointerdown',function(e){if(e.preventDefault)e.preventDefault();fire();});
+  canvas.addEventListener('pointerdown',function(e){
+    if(!running)return;
+    var rect=canvas.getBoundingClientRect();
+    var x=(e.clientX-rect.left)/rect.width*W;
+    var y=(e.clientY-rect.top)/rect.height*H;
+    tapTarget=x;
+    if(y<H-160)fire();
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k==='a'||k==='A'){keys.left=true;if(e.preventDefault)e.preventDefault();}
+    else if(k==='ArrowRight'||k==='d'||k==='D'){keys.right=true;if(e.preventDefault)e.preventDefault();}
+    else if(k===' '){fire();if(e.preventDefault)e.preventDefault();}
+    else if(k==='Enter'){if(over){reset();start();}else if(!running){start();}}
+  });
+  document.addEventListener('keyup',function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k==='a'||k==='A')keys.left=false;
+    else if(k==='ArrowRight'||k==='d'||k==='D')keys.right=false;
+  });
+  makeStars();
+  loadBest();
+  reset();
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(loop);
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__meteorTest={
+    state:function(){return {score:score,lives:lives,best:best,destroyed:destroyed,running:running,over:over,frames:frames,meteors:meteors.length,bullets:bullets.length,cx:cannon.x,cy:cannon.y,fireCd:fireCd,bx:bullets.length?bullets[0].x:null,by:bullets.length?bullets[0].y:null,my:meteors.length?meteors[0].y:null};},
+    start:start,
+    reset:reset,
+    step:step,
+    fire:fire,
+    spawnMeteor:spawnMeteor,
+    setMove:function(d,on){if(keys.hasOwnProperty(d))keys[d]=!!on;},
+    clearMoves:function(){keys={left:false,right:false};tapTarget=null;},
+    draw:draw
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+<script src="lang-day17.js"></script>
+<script src="lang-day18.js"></script>
+<script src="lang-day19.js"></script>
+</body>
+</html>
