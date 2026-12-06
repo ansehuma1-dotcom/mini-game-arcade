@@ -360,8 +360,19 @@
       ctx.fillText(t('meteor_over',score),200,246);
     }
   }
-  function loop(){
-    step();
+  // Fixed 60-steps-per-second loop: the game must run at the same speed on
+  // 60Hz, 90Hz and 120Hz screens (plain rAF would run 2x fast at 120Hz).
+  var lastTs=0,accMs=0;
+  function loop(ts){
+    if(typeof ts==='number'){
+      if(!lastTs)lastTs=ts;
+      var dt=ts-lastTs;lastTs=ts;
+      if(dt>100)dt=100; // clamp tab-switch jumps
+      accMs+=dt;
+      while(accMs>=16.666){step();accMs-=16.666;}
+    }else{
+      step();
+    }
     requestAnimationFrame(loop);
   }
   function bindHold(el,dir){
