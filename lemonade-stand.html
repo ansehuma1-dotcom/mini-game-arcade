@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemonade Stand — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Lemonade Stand free online: run your own lemonade stand. Tap to sell cups, buy upgrades, and earn coins while the sun shines — even when you are not tapping.">
+<meta name="keywords" content="lemonade stand game, idle game, clicker game, lemonade game, free arcade game">
+<meta property="og:title" content="Lemonade Stand — Mini Game Arcade">
+<meta property="og:description" content="Play Lemonade Stand free online: run your own lemonade stand. Tap to sell cups, buy upgrades, and earn coins while the sun shines — even when you are not tapping.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/lemonade-stand.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/lemonade-stand.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.stand{max-width:420px;margin:0 auto 8px;border:2px solid #000;border-radius:16px;overflow:hidden;background:#fef9c3}
+.stand .awning{height:44px;background:repeating-linear-gradient(90deg,#facc15 0 28px,#fff 28px 56px);border-bottom:2px solid #000}
+.stand .scene{font-size:3.2rem;line-height:1.2;padding:10px 6px 4px}
+.stand .counter{height:14px;background:#92400e;border-top:2px solid #000}
+.stand.pop .scene{animation:standpop .18s ease}
+@keyframes standpop{50%{transform:scale(1.12)}}
+.sell-btn{font-size:1.35rem!important;padding:16px 30px!important;min-height:64px!important}
+.upg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid #000;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fffbeb;text-align:left}
+.upg-row .upg-name{font-weight:700}
+.upg-row .upg-lv{color:#333;font-size:.9rem}
+.upg-row .btn[disabled]{opacity:.45;cursor:not-allowed}
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="idle">Idle</p> <p class="tag" data-i18n="all_ages">All Ages</p>
+  <h1>Lemonade Stand</h1>
+  <p data-i18n="lemonade_intro">Open your lemonade stand and sell cups to thirsty customers!</p>
+  <p data-i18n="lemonade_desc">Run your own lemonade stand! Tap to sell cups, buy upgrades, and earn coins while the sun shines — even when you are not tapping.</p>
+  <div class="hud">
+    <span><span data-i18n="lemonade_coins">Coins:</span> <strong id="coins">0</strong> 🪙</span>
+    <span><span data-i18n="lemonade_cups">Cups sold:</span> <strong id="cups">0</strong></span>
+    <span><span data-i18n="lemonade_percup">Per cup:</span> <strong id="percups">1</strong> 🪙</span>
+    <span><span data-i18n="lemonade_autorate">Auto-sales:</span> <strong id="autorate">0.0/s</strong></span>
+    <span><span data-i18n="lemonade_day">Day:</span> <strong id="day">1</strong></span>
+    <span><span data-i18n="best">Best:</span> <strong id="best">0</strong> 🪙</span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Tap Sell Lemonade to sell your first cup!</p>
+    <div class="stand" id="stand" role="img" aria-label="Lemonade stand">
+      <div class="awning"></div>
+      <div class="scene">☀️ 🍋 🥤 🍋</div>
+      <div class="counter"></div>
+    </div>
+    <p style="margin-top:16px">
+      <button class="btn sell-btn" id="sellBtn" type="button" data-i18n="lemonade_sell">🍋 Sell Lemonade</button>
+    </p>
+    <div id="shop" style="max-width:480px;margin:0 auto;text-align:left">
+      <div class="upg-row">
+        <span><span class="upg-name" data-i18n="lemonade_upg_lemons">🍋 Fresh Lemons</span><br><span class="upg-lv" id="lvLemons">Level 0</span></span>
+        <button class="btn small" id="buyLemons" type="button">Buy — 15 🪙</button>
+      </div>
+      <div class="upg-row">
+        <span><span class="upg-name" data-i18n="lemonade_upg_sugar">🍬 Sugar Rush</span><br><span class="upg-lv" id="lvSugar">Level 0</span></span>
+        <button class="btn small" id="buySugar" type="button">Buy — 30 🪙</button>
+      </div>
+      <div class="upg-row">
+        <span><span class="upg-name" data-i18n="lemonade_upg_pitcher">🥤 Bigger Pitcher</span><br><span class="upg-lv" id="lvPitcher">Level 0</span></span>
+        <button class="btn small" id="buyPitcher" type="button">Buy — 50 🪙</button>
+      </div>
+      <div class="upg-row">
+        <span><span class="upg-name" data-i18n="lemonade_upg_sign">☀️ Sunny Sign</span><br><span class="upg-lv" id="lvSign">Level 0</span></span>
+        <button class="btn small" id="buySign" type="button">Buy — 40 🪙</button>
+      </div>
+    </div>
+    <p style="margin-top:16px">
+      <button class="btn secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="lemonade_how">How to play: tap Sell Lemonade to sell a cup and earn coins. Spend coins on upgrades: Lemons raise coins per cup, Sugar speeds up auto-sales, a Bigger Pitcher auto-sells cups, and a Sunny Sign brings more customers. Every 60 seconds a new day starts with a bonus. How rich can your stand get?</p>
+<script>
+(function(){
+  var coinsEl=document.getElementById('coins'),cupsEl=document.getElementById('cups'),
+      percupEl=document.getElementById('percups'),autoEl=document.getElementById('autorate'),
+      dayEl=document.getElementById('day'),bestEl=document.getElementById('best'),
+      status=document.getElementById('status'),stand=document.getElementById('stand'),
+      sellBtn=document.getElementById('sellBtn'),restartBtn=document.getElementById('restartBtn');
+  var BEST_KEY='lemonadeBest';
+  var DAY_LEN=60;
+  var UPG={
+    lemons:{base:15,growth:1.6,btn:'buyLemons',lv:'lvLemons'},
+    sugar:{base:30,growth:1.6,btn:'buySugar',lv:'lvSugar'},
+    pitcher:{base:50,growth:1.7,btn:'buyPitcher',lv:'lvPitcher'},
+    sign:{base:40,growth:1.7,btn:'buySign',lv:'lvSign'}
+  };
+  var T_EN={
+    play_lemonade:"Play Lemonade Stand",
+    lemonade_desc:"Run your own lemonade stand! Tap to sell cups, buy upgrades, and earn coins while the sun shines — even when you are not tapping.",
+    lemonade_how:"How to play: tap Sell Lemonade to sell a cup and earn coins. Spend coins on upgrades: Lemons raise coins per cup, Sugar speeds up auto-sales, a Bigger Pitcher auto-sells cups, and a Sunny Sign brings more customers. Every 60 seconds a new day starts with a bonus. How rich can your stand get?",
+    lemonade_intro:"Open your lemonade stand and sell cups to thirsty customers!",
+    lemonade_coins:"Coins:",
+    lemonade_cups:"Cups sold:",
+    lemonade_percup:"Per cup:",
+    lemonade_autorate:"Auto-sales:",
+    lemonade_day:"Day:",
+    lemonade_sell:"🍋 Sell Lemonade",
+    lemonade_buy:"Buy",
+    lemonade_upg_lemons:"🍋 Fresh Lemons",
+    lemonade_upg_sugar:"🍬 Sugar Rush",
+    lemonade_upg_pitcher:"🥤 Bigger Pitcher",
+    lemonade_upg_sign:"☀️ Sunny Sign",
+    lemonade_level:"Level",
+    lemonade_notenough:"Not enough coins yet!",
+    lemonade_newday:"Day {n}! Sunny bonus +{b} coins! ☀️"
+  };
+  function t(k,n,b){
+    var s='';
+    if(window.MGA_T){try{s=window.MGA_T(k,n);}catch(e){}}
+    if(!s)s=T_EN[k]||'';
+    if(typeof n!=='undefined')s=s.replace('{n}',n);
+    if(typeof b!=='undefined')s=s.replace('{b}',b);
+    return s;
+  }
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  var coins=0,cups=0,day=1,secondsInDay=0,best=0;
+  var levels={lemons:0,sugar:0,pitcher:0,sign:0};
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem(BEST_KEY):null;
+      best=v?parseInt(v,10)||0:0;
+    }catch(e){best=0;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+  }
+  function costOf(id){
+    var u=UPG[id];
+    return Math.round(u.base*Math.pow(u.growth,levels[id]));
+  }
+  function perCup(){return 1+levels.lemons;}
+  // Cups auto-sold per second. Pitcher gives the base rate, Sugar makes it
+  // faster, Sunny Sign brings more customers (higher rate).
+  function autoRate(){
+    return levels.pitcher*0.2*(1+0.25*levels.sugar)*(1+0.5*levels.sign);
+  }
+  function updateHUD(){
+    var whole=Math.floor(coins);
+    if(whole>best){best=whole;saveBest();}
+    coinsEl.textContent=whole;
+    cupsEl.textContent=Math.floor(cups);
+    percupEl.textContent=perCup();
+    autoEl.textContent=autoRate().toFixed(1)+'/s';
+    dayEl.textContent=day;
+    bestEl.textContent=best;
+  }
+  function updateShop(){
+    for(var id in UPG){
+      if(!UPG.hasOwnProperty(id))continue;
+      var u=UPG[id];
+      var btn=document.getElementById(u.btn),lv=document.getElementById(u.lv);
+      if(btn){
+        btn.textContent=t('lemonade_buy')+' — '+costOf(id)+' 🪙';
+        btn.disabled=coins<costOf(id);
+      }
+      if(lv)lv.textContent=t('lemonade_level')+' '+levels[id];
+    }
+  }
+  function refresh(){updateHUD();updateShop();}
+  function sell(){
+    coins+=perCup();
+    cups+=1;
+    beep(720,0.07);
+    if(stand&&stand.classList){
+      stand.classList.remove('pop');
+      void stand.offsetWidth;
+      stand.classList.add('pop');
+    }
+    refresh();
+    return true;
+  }
+  function buyUpgrade(id){
+    if(!UPG[id])return false;
+    var cost=costOf(id);
+    if(coins<cost){
+      status.textContent=t('lemonade_notenough');
+      beep(160,0.2);
+      return false;
+    }
+    coins-=cost;
+    levels[id]++;
+    beep(880,0.12);
+    refresh();
+    return true;
+  }
+  // One fixed 1-second tick: auto-sales, then the day rolls over.
+  function tick(){
+    secondsInDay++;
+    var rate=autoRate();
+    if(rate>0){
+      coins+=rate*perCup();
+      cups+=rate;
+    }
+    if(secondsInDay>=DAY_LEN){
+      secondsInDay=0;
+      day++;
+      var bonus=10+5*day;
+      coins+=bonus;
+      status.textContent=t('lemonade_newday',day,bonus);
+      beep(990,0.15);
+    }
+    refresh();
+  }
+  function restart(){
+    coins=0;cups=0;day=1;secondsInDay=0;
+    levels={lemons:0,sugar:0,pitcher:0,sign:0};
+    status.textContent=t('lemonade_intro');
+    beep(520,0.08);
+    refresh();
+  }
+  sellBtn.addEventListener('click',function(){sell();});
+  stand.addEventListener('click',function(){sell();});
+  restartBtn.addEventListener('click',function(){restart();});
+  for(var id in UPG){
+    if(!UPG.hasOwnProperty(id))continue;
+    (function(key){
+      var b=document.getElementById(UPG[key].btn);
+      if(b)b.addEventListener('click',function(){buyUpgrade(key);});
+    })(id);
+  }
+  if(typeof setInterval==='function'){
+    setInterval(function(){tick();},1000);
+  }
+  loadBest();
+  refresh();
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__lemonadeTest={
+    state:function(){
+      return {coins:coins,cups:cups,perCup:perCup(),autoRate:autoRate(),day:day,
+        secondsInDay:secondsInDay,best:best,
+        levels:{lemons:levels.lemons,sugar:levels.sugar,pitcher:levels.pitcher,sign:levels.sign}};
+    },
+    sell:sell,
+    buyUpgrade:buyUpgrade,
+    tick:tick,
+    restart:restart,
+    costOf:costOf,
+    perCup:perCup,
+    autoRate:autoRate,
+    dayLen:DAY_LEN
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+<script src="lang-day17.js"></script>
+<script src="lang-day18.js"></script>
+<script src="lang-day19.js"></script>
+<script src="lang-day20.js"></script>
+</body>
+</html>
