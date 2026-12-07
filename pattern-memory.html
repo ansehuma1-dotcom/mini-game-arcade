@@ -120,7 +120,7 @@
     pattern_yourturn:"👉 Your turn!"
   };
   function t(k,n,m){
-    if(window.MGA_T){try{var s=window.MGA_T(k,n);if(s)return s;}catch(e){}}
+    if(window.MGA_T){try{var s=window.MGA_T(k,n);if(s){if(typeof m!=='undefined')s=s.replace('{m}',m);return s;}}catch(e){}}
     var s=T_EN[k]||'';
     if(typeof n!=='undefined')s=s.replace('{n}',n);
     if(typeof m!=='undefined')s=s.replace('{m}',m);
