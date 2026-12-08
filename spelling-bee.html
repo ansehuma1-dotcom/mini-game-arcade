@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelling Bee — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Spelling Bee free online: read the clue, tap the mixed-up letter tiles in the right order and spell 10 words. 3 wrong taps in a round ends the game — how far can you get?">
+<meta name="keywords" content="spelling bee game, spelling game for kids, word game, free arcade game">
+<meta property="og:title" content="Spelling Bee — Mini Game Arcade">
+<meta property="og:description" content="Play Spelling Bee free online: read the clue, tap the mixed-up letter tiles in the right order and spell 10 words. 3 wrong taps in a round ends the game!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/spelling-bee.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/spelling-bee.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.bee-clue{font-size:1.15em;font-weight:700;margin:10px 0 4px}
+.bee-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;min-height:52px}
+.bee-slot{width:46px;height:52px;border:3px solid #f59e0b;border-radius:10px;background:#fffbeb;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:800;color:#92400e}
+.bee-slot.filled{background:#fef3c7;border-color:#d97706}
+.bee-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0;min-height:60px}
+.bee-tile{width:54px;height:54px;font-size:1.6em;font-weight:800;border:3px solid #2563eb;border-radius:12px;background:#dbeafe;color:#1e3a8a;cursor:pointer;box-shadow:0 3px 0 #1d4ed8}
+.bee-tile:active{transform:translateY(2px);box-shadow:0 1px 0 #1d4ed8}
+.bee-tile.used{opacity:0.35;cursor:default;box-shadow:none}
+.bee-tile.shake{animation:beeShake 0.35s}
+@keyframes beeShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.bee-mistake{color:#dc2626;font-weight:800}
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="words">Words</p> <p class="tag" data-i18n="kids">Kids</p>
+  <h1>Spelling Bee</h1>
+  <p data-i18n="bee_intro">Spell the word! Read the clue, then tap the letters in the right order.</p>
+  <p data-i18n="bee_desc">A fun spelling game for kids: read the clue, tap the mixed-up letters in order and spell 10 words — but 3 wrong taps in a round ends the game!</p>
+  <div class="hud">
+    <span><span data-i18n="bee_score">Score:</span> <strong id="score">0</strong></span>
+    <span><span data-i18n="bee_round">Round:</span> <strong id="round">1 / 10</strong></span>
+    <span><span data-i18n="bee_streak">Streak:</span> <strong id="streak">0</strong></span>
+    <span><span class="bee-mistake" data-i18n="bee_mistakes">Mistakes:</span> <strong id="mistakes">0 / 3</strong></span>
+    <span><span data-i18n="bee_best">Best:</span> <strong id="best">—</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Tap the letters to spell the word.</p>
+    <p class="bee-clue"><span data-i18n="bee_clue">Clue:</span> <span id="clue"></span></p>
+    <div class="bee-slots" id="slots" aria-label="Your spelling"></div>
+    <div class="bee-tiles" id="tiles" aria-label="Letter tiles"></div>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn" id="checkBtn" type="button" data-i18n="bee_check" disabled>Check</button>
+      <button class="btn secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="bee_how">How to play: read the clue, then tap the letter tiles in the right order to spell the word — or type the letters on your keyboard. A correct letter locks into place; a wrong tap shakes the tile and counts as a mistake. 3 mistakes in a round ends the game. Fill all the letters, tap Check, and earn 10 points. Spell all 10 words to finish!</p>
+<script>
+(function(){
+  var statusEl=document.getElementById('status'),
+      clueEl=document.getElementById('clue'),
+      slotsEl=document.getElementById('slots'),
+      tilesEl=document.getElementById('tiles'),
+      scoreEl=document.getElementById('score'),roundEl=document.getElementById('round'),
+      streakEl=document.getElementById('streak'),mistakesEl=document.getElementById('mistakes'),
+      bestEl=document.getElementById('best'),
+      checkBtn=document.getElementById('checkBtn'),restartBtn=document.getElementById('restartBtn');
+  var BEST_KEY='spellingBeeBest';
+  var TOTAL_ROUNDS=10,MAX_MISTAKES=3,POINTS=10;
+  // Original kid-friendly word list with simple clues, grouped by length
+  // so the rounds get longer as the game goes on.
+  var WORDS=[
+    {w:'CAT',c:'A furry pet that says meow'},
+    {w:'DOG',c:'A furry pet that says woof'},
+    {w:'SUN',c:'It shines in the sky in the daytime'},
+    {w:'PIG',c:'A farm animal that says oink'},
+    {w:'EGG',c:'It comes from a hen'},
+    {w:'BUS',c:'A big car that takes kids to school'},
+    {w:'FISH',c:'It swims in the water'},
+    {w:'BIRD',c:'It can fly and sings a song'},
+    {w:'CAKE',c:'A sweet treat with candles on top'},
+    {w:'BOOK',c:'You read stories in it'},
+    {w:'FROG',c:'It hops and says ribbit'},
+    {w:'BEAR',c:'A big furry animal that loves honey'},
+    {w:'APPLE',c:'A red fruit — one a day keeps the doctor away'},
+    {w:'TIGER',c:'A big orange cat with black stripes'},
+    {w:'MOUSE',c:'A tiny animal that loves cheese'},
+    {w:'ROBOT',c:'A machine that moves and beeps'},
+    {w:'PIZZA',c:'A tasty food with cheese and tomato'},
+    {w:'HORSE',c:'You can ride this farm animal'},
+    {w:'BANANA',c:'A yellow fruit monkeys love'},
+    {w:'MONKEY',c:'It swings in the trees and loves bananas'},
+    {w:'TURTLE',c:'A slow animal with a hard shell'},
+    {w:'GARDEN',c:'Flowers and vegetables grow here'},
+    {w:'WINTER',c:'The cold season with snow'},
+    {w:'PENGUIN',c:'A black and white bird that cannot fly'},
+    {w:'DOLPHIN',c:'A clever animal that swims in the sea'},
+    {w:'GIRAFFE',c:'A tall animal with a very long neck'},
+    {w:'OCTOPUS',c:'It has eight arms and lives in the sea'},
+    {w:'RAINBOW',c:'Colours in the sky after the rain'}
+  ];
+  // Round lengths: two words of each length, 3 up to 7.
+  var LENGTHS=[3,3,4,4,5,5,6,6,7,7];
+  var T_EN={
+    bee_best:"Best:",
+    bee_check:"Check",
+    bee_clue:"Clue:",
+    bee_correct:"Correct! +10 points!",
+    bee_desc:"A fun spelling game for kids: read the clue, tap the mixed-up letters in order and spell 10 words — but 3 wrong taps in a round ends the game!",
+    bee_done:"You finished all 10 rounds! Score: {n}.",
+    bee_how:"How to play: read the clue, then tap the letter tiles in the right order to spell the word — or type the letters on your keyboard. A correct letter locks into place; a wrong tap shakes the tile and counts as a mistake. 3 mistakes in a round ends the game. Fill all the letters, tap Check, and earn 10 points. Spell all 10 words to finish!",
+    bee_intro:"Spell the word! Read the clue, then tap the letters in the right order.",
+    bee_mistakes:"Mistakes:",
+    bee_newbest:"New best score!",
+    bee_over:"Game over! You scored {n} points.",
+    bee_press:"Tap Check to finish the round!",
+    bee_round:"Round:",
+    bee_score:"Score:",
+    bee_start:"Tap the letters to spell the word.",
+    bee_streak:"Streak:",
+    bee_wrong:"Oops! That letter does not go there.",
+    play_bee:"Play Spelling Bee"
+  };
+  function t(k,n){
+    var s='';
+    if(window.MGA_T){try{var v=window.MGA_T(k,n);if(v)s=v;}catch(e){}}
+    if(!s)s=T_EN[k]||'';
+    if(typeof n!=='undefined')s=s.replace('{n}',n);
+    return s;
+  }
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=a[i];a[i]=a[j];a[j]=tmp;
+    }
+    return a;
+  }
+  function pickWords(){
+    var byLen={};
+    WORDS.forEach(function(it){
+      var l=it.w.length;
+      if(!byLen[l])byLen[l]=[];
+      byLen[l].push(it);
+    });
+    Object.keys(byLen).forEach(function(l){shuffle(byLen[l]);});
+    var idx={};
+    return LENGTHS.map(function(l){
+      var i=idx[l]||0;
+      idx[l]=i+1;
+      return byLen[l][i%byLen[l].length];
+    });
+  }
+  function scramble(word){
+    var letters=word.split('');
+    for(var tries=0;tries<10;tries++){
+      shuffle(letters);
+      if(letters.join('')!==word)break;
+    }
+    return letters;
+  }
+  var words=[],current=null,letters=[],placed=0;
+  var score=0,round=1,streak=0,mistakes=0,best=0,over=false,done=false,newBest=false;
+  var slotEls=[],tileEls=[];
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem(BEST_KEY):null;
+      best=v?parseInt(v,10)||0:0;
+    }catch(e){best=0;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+  }
+  function updateHUD(){
+    scoreEl.textContent=score;
+    roundEl.textContent=round+' / '+TOTAL_ROUNDS;
+    streakEl.textContent=streak;
+    mistakesEl.textContent=mistakes+' / '+MAX_MISTAKES;
+    bestEl.textContent=best?String(best):'—';
+  }
+  function clearEl(el){
+    if(el){
+      el.innerHTML='';
+      if(el.children)el.children.length=0;
+    }
+  }
+  function loadRound(n){
+    round=n;
+    mistakes=0;
+    placed=0;
+    current=words[n-1];
+    letters=scramble(current.w);
+    slotEls=[];
+    tileEls=[];
+    clueEl.textContent=current.c;
+    clearEl(slotsEl);
+    clearEl(tilesEl);
+    var i,slot,tile;
+    for(i=0;i<current.w.length;i++){
+      slot=document.createElement('div');
+      slot.className='bee-slot';
+      slotsEl.appendChild(slot);
+      slotEls.push(slot);
+    }
+    for(i=0;i<letters.length;i++){
+      tile=document.createElement('button');
+      tile.type='button';
+      tile.className='bee-tile';
+      tile.textContent=letters[i];
+      tile.setAttribute('aria-label','Letter '+letters[i]);
+      (function(idx){
+        tile.addEventListener('click',function(){tapLetter(idx);});
+      })(i);
+      tilesEl.appendChild(tile);
+      tileEls.push(tile);
+    }
+    checkBtn.disabled=true;
+    statusEl.textContent=t('bee_start');
+    updateHUD();
+  }
+  function tapLetter(i){
+    if(over||done||!current)return false;
+    if(i<0||i>=tileEls.length)return false;
+    var tile=tileEls[i];
+    if(tile.disabled)return false;
+    var letter=letters[i];
+    var expected=current.w.charAt(placed);
+    if(letter===expected){
+      tile.disabled=true;
+      tile.className='bee-tile used';
+      slotEls[placed].textContent=letter;
+      slotEls[placed].className='bee-slot filled';
+      placed++;
+      beep(660,0.08);
+      if(placed===current.w.length){
+        checkBtn.disabled=false;
+        statusEl.textContent=t('bee_press');
+      }
+      updateHUD();
+      return true;
+    }
+    // Wrong letter: shake, one mistake, streak broken. 3 mistakes ends the game.
+    mistakes++;
+    streak=0;
+    tile.className='bee-tile shake';
+    (function(el){
+      setTimeout(function(){el.className='bee-tile';},400);
+    })(tile);
+    beep(160,0.15);
+    if(mistakes>=MAX_MISTAKES){
+      gameOver();
+    }else{
+      statusEl.textContent=t('bee_wrong');
+    }
+    updateHUD();
+    return false;
+  }
+  function tapChar(ch){
+    ch=(ch||'').toUpperCase();
+    if(!/^[A-Z]$/.test(ch))return false;
+    for(var i=0;i<tileEls.length;i++){
+      if(!tileEls[i].disabled&&letters[i]===ch)return tapLetter(i);
+    }
+    return false;
+  }
+  function check(){
+    if(over||done||!current)return false;
+    if(placed<current.w.length)return false;
+    score+=POINTS;
+    streak++;
+    beep(880,0.25);
+    statusEl.textContent=t('bee_correct');
+    if(round>=TOTAL_ROUNDS){
+      finishGame();
+    }else{
+      loadRound(round+1);
+      statusEl.textContent=t('bee_correct');
+    }
+    updateHUD();
+    return true;
+  }
+  function finishGame(){
+    done=true;
+    newBest=false;
+    if(score>best){best=score;newBest=true;saveBest();}
+    var msg=t('bee_done',score);
+    if(newBest)msg+=' '+t('bee_newbest');
+    statusEl.textContent=msg;
+    checkBtn.disabled=true;
+    updateHUD();
+  }
+  function gameOver(){
+    over=true;
+    newBest=false;
+    if(score>best){best=score;newBest=true;saveBest();}
+    var msg=t('bee_over',score);
+    if(newBest)msg+=' '+t('bee_newbest');
+    statusEl.textContent=msg;
+    checkBtn.disabled=true;
+    updateHUD();
+  }
+  function restart(){
+    score=0;round=1;streak=0;mistakes=0;
+    over=false;done=false;newBest=false;
+    words=pickWords();
+    loadRound(1);
+  }
+  checkBtn.addEventListener('click',function(){check();});
+  restartBtn.addEventListener('click',function(){restart();});
+  document.addEventListener('keydown',function(e){
+    if(!e||typeof e.key==='undefined')return;
+    if(e.key==='Enter'){check();return;}
+    tapChar(e.key);
+  });
+  loadBest();
+  words=pickWords();
+  loadRound(1);
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__beeTest={
+    state:function(){
+      return {score:score,round:round,totalRounds:TOTAL_ROUNDS,streak:streak,
+        mistakes:mistakes,maxMistakes:MAX_MISTAKES,best:best,over:over,done:done,
+        newBest:newBest,placed:placed,wordLength:current?current.w.length:0,
+        canCheck:placed>0&&current?placed===current.w.length:false,
+        letters:letters.slice()};
+    },
+    currentWord:function(){return current?current.w:null;},
+    clue:function(){return current?current.c:null;},
+    letters:function(){return letters.slice();},
+    words:function(){return words.map(function(it){return it.w;});},
+    tapLetter:tapLetter,
+    tapChar:tapChar,
+    check:check,
+    restart:restart
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+<script src="lang-day17.js"></script>
+<script src="lang-day18.js"></script>
+<script src="lang-day19.js"></script>
+<script src="lang-day20.js"></script>
+<script src="lang-day21.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Spelling Bee thumbnail: a happy bee flying over letter tiles spelling CAT">
+  <rect width="400" height="300" fill="#fef3c7"/>
+  <circle cx="52" cy="48" r="26" fill="#fde047"/>
+  <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
+    <line x1="52" y1="12" x2="52" y2="4"/><line x1="52" y1="92" x2="52" y2="84"/>
+    <line x1="16" y1="48" x2="8" y2="48"/><line x1="96" y1="48" x2="88" y2="48"/>
+    <line x1="27" y1="23" x2="21" y2="17"/><line x1="77" y1="23" x2="83" y2="17"/>
+    <line x1="27" y1="73" x2="21" y2="79"/><line x1="77" y1="73" x2="83" y2="79"/>
+  </g>
+  <ellipse cx="200" cy="282" rx="200" ry="26" fill="#86efac"/>
+  <circle cx="330" cy="60" r="14" fill="#ffffff" opacity="0.85"/>
+  <circle cx="348" cy="52" r="18" fill="#ffffff" opacity="0.85"/>
+  <circle cx="366" cy="62" r="13" fill="#ffffff" opacity="0.85"/>
+  <!-- letter tiles spelling CAT -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" text-anchor="middle">
+    <g>
+      <rect x="70" y="196" width="64" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+      <text x="102" y="242" fill="#1e3a8a">C</text>
+    </g>
+    <g>
+      <rect x="146" y="196" width="64" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+      <text x="178" y="242" fill="#1e3a8a">A</text>
+    </g>
+    <g>
+      <rect x="222" y="196" width="64" height="64" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+      <text x="254" y="242" fill="#92400e">T</text>
+    </g>
+  </g>
+  <!-- happy bee -->
+  <g>
+    <ellipse cx="300" cy="118" rx="26" ry="20" fill="#ffffff" opacity="0.85" transform="rotate(-25 300 118)"/>
+    <ellipse cx="336" cy="104" rx="24" ry="18" fill="#ffffff" opacity="0.85" transform="rotate(20 336 104)"/>
+    <g>
+      <line x1="300" y1="120" x2="288" y2="92" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="287" cy="88" r="5" fill="#78350f"/>
+      <line x1="314" y1="116" x2="314" y2="88" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="314" cy="84" r="5" fill="#78350f"/>
+    </g>
+    <ellipse cx="316" cy="138" rx="46" ry="34" fill="#facc15"/>
+    <path d="M 296 110 Q 306 138 296 168" fill="none" stroke="#78350f" stroke-width="9"/>
+    <path d="M 322 108 Q 332 138 322 170" fill="none" stroke="#78350f" stroke-width="9"/>
+    <circle cx="350" cy="128" r="4.5" fill="#1f2937"/>
+    <path d="M 344 148 Q 352 156 362 148" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 356 138 L 366 132 L 368 142 Z" fill="#f59e0b"/>
+  </g>
+  <text x="200" y="40" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#92400e" text-anchor="middle">Spelling Bee</text>
+</svg>

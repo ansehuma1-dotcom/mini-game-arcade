@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" rx="18" fill="#e0f2fe"/>
+  <!-- grid -->
+  <g stroke="#bfdbfe" stroke-width="2">
+    <line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="300" y1="0" x2="300" y2="300"/>
+    <line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="200" x2="400" y2="200"/>
+  </g>
+  <!-- snaking pipe path: tap (left) -> elbows -> drain (right) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- grey pipe bodies -->
+    <g stroke="#64748b" stroke-width="34">
+      <path d="M50 50 H150 V150 H250 V250 H350"/>
+    </g>
+    <g stroke="#94a3b8" stroke-width="20">
+      <path d="M50 50 H150 V150 H250 V250 H350"/>
+    </g>
+    <!-- flowing water overlay along part of the path -->
+    <g stroke="#0ea5e9" stroke-width="16">
+      <path d="M50 50 H150 V150 H250"/>
+    </g>
+    <g stroke="#38bdf8" stroke-width="8">
+      <path d="M50 50 H150 V150 H250"/>
+    </g>
+  </g>
+  <!-- loose spare pipe tiles -->
+  <g stroke="#64748b" stroke-width="16" stroke-linecap="round" fill="none">
+    <path d="M330 30 V70 M310 50 H350" stroke="#94a3b8" stroke-width="10"/>
+    <path d="M30 230 H70 M50 210 V250" stroke="#94a3b8" stroke-width="10"/>
+  </g>
+  <!-- tap / source -->
+  <circle cx="50" cy="50" r="26" fill="#0284c7"/>
+  <rect x="38" y="18" width="24" height="12" rx="4" fill="#0369a1"/>
+  <path d="M50 62 q-8 12 0 16 q8 -4 0 -16" fill="#fff"/>
+  <!-- drain / outlet -->
+  <circle cx="350" cy="250" r="26" fill="#1e293b"/>
+  <circle cx="350" cy="250" r="13" fill="#0f172a"/>
+  <circle cx="350" cy="250" r="5" fill="#38bdf8"/>
+  <!-- water drop at the flow front -->
+  <path d="M250 150 q-10 15 0 20 q10 -5 0 -20" fill="#0ea5e9"/>
+  <!-- title -->
+  <text x="200" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0c4a6e">Pipe Connect</text>
+</svg>

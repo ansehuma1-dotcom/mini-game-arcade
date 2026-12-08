@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castle Defense — Free Arcade Game | Mini Game Arcade</title>
+<meta name="description" content="Play Castle Defense free online: build towers beside the winding path, upgrade them, and stop the marching foes from reaching your castle through 8 waves.">
+<meta name="keywords" content="castle defense game, tower defense game, strategy game, free arcade game">
+<meta property="og:title" content="Castle Defense — Mini Game Arcade">
+<meta property="og:description" content="Play Castle Defense free online: build towers beside the winding path, upgrade them, and stop the marching foes from reaching your castle through 8 waves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mini-game-arcade-tau.vercel.app/castle-defense.html">
+<link rel="canonical" href="https://mini-game-arcade-tau.vercel.app/castle-defense.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+#castleCanvas{cursor:pointer}
+.sel-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">☰</button>
+  <a href="index.html">🍉 Mini Game Arcade</a>
+  <nav class="header-links">
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="about.html" data-i18n="about">About</a>
+    <a href="contact.html" data-i18n="contact">Contact</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="terms.html" data-i18n="terms">Terms</a>
+  </nav>
+  <div class="header-actions"><label class="lang-label">🌐 <select id="langSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label></div>
+  <nav class="site-menu hidden" id="siteMenu" aria-label="Categories">
+    <a href="index.html" data-menu-type="all" data-i18n="all_games">All Games</a>
+    <a href="index.html?type=arcade" data-menu-type="arcade" data-i18n="arcade">Arcade</a>
+    <a href="index.html?type=puzzle" data-menu-type="puzzle" data-i18n="puzzle">Puzzle</a>
+    <a href="index.html?type=idle" data-menu-type="idle" data-i18n="idle">Idle</a>
+    <a href="index.html?type=runner" data-menu-type="runner" data-i18n="runner">Runner</a>
+    <a href="index.html?type=words" data-menu-type="words" data-i18n="words">Words</a>
+    <a href="index.html?type=racing" data-menu-type="racing" data-i18n="racing">Racing</a>
+    <a href="index.html?type=cards" data-menu-type="cards" data-i18n="cards">Cards</a>
+    <a href="index.html?type=strategy" data-menu-type="strategy" data-i18n="strategy">Strategy</a>
+    <a href="index.html?type=board" data-menu-type="board" data-i18n="board">Board</a>
+    <a href="index.html?type=sports" data-menu-type="sports" data-i18n="sports">Sports</a>
+    <a href="index.html" data-menu-audience="all" data-i18n="all_ages">All Ages</a>
+    <a href="index.html?audience=kids" data-menu-audience="kids" data-i18n="kids">Kids</a>
+    <a href="index.html?audience=adults" data-menu-audience="adults" data-i18n="adults">Adults</a>
+  </nav>
+</header>
+<main>
+  <p class="tag" data-i18n="strategy">Strategy</p> <p class="tag" data-i18n="all_ages">All Ages</p>
+  <h1>Castle Defense</h1>
+  <p data-i18n="castle_intro">Build towers, stop the march, and defend your castle through 8 waves!</p>
+  <p data-i18n="castle_desc">A tower-defence battle: place towers beside the winding path, upgrade them, and keep the marching foes from reaching your castle.</p>
+  <div class="hud">
+    <span><span data-i18n="castle_wave">Wave:</span> <strong id="wave">1 / 8</strong></span>
+    <span><span data-i18n="castle_coins">Coins:</span> <strong id="coins">120</strong></span>
+    <span><span data-i18n="castle_health">Castle:</span> <strong id="health">10</strong></span>
+    <span><span data-i18n="castle_enemies">Enemies:</span> <strong id="enemies">0</strong></span>
+    <span><span data-i18n="castle_best">Best:</span> <strong id="best">—</strong></span>
+  </div>
+  <div class="card" style="text-align:center">
+    <p id="status" aria-live="polite" style="font-weight:700;min-height:1.5em">Press Start Wave to begin the first wave.</p>
+    <div class="game-wrap">
+      <canvas id="castleCanvas" width="720" height="460" aria-label="Castle defense battlefield"></canvas>
+    </div>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn" id="startBtn" type="button" data-i18n="castle_startwave">Start Wave</button>
+      <button class="btn secondary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
+    </p>
+    <p class="sel-wrap" id="selWrap" style="display:none">
+      <button class="btn" id="upgradeBtn" type="button" data-i18n="castle_upgrade">Upgrade Tower</button>
+      <button class="btn secondary" id="sellBtn" type="button" data-i18n="castle_sell">Sell Tower</button>
+    </p>
+  </div>
+  <p class="muted" data-i18n="castle_how">How to play: tap an empty glowing plot to build a tower for 50 coins — towers shoot enemies on their own. Tap a tower to upgrade it (+damage and range) or sell it. Press Start Wave to send the next wave; enemies that reach the castle cost 1 health. Clear all 8 waves to win!</p>
+<script>
+(function(){
+  var canvas=document.getElementById('castleCanvas');
+  var ctx=canvas.getContext?canvas.getContext('2d'):null;
+  var statusEl=document.getElementById('status'),
+      waveEl=document.getElementById('wave'),coinsEl=document.getElementById('coins'),
+      healthEl=document.getElementById('health'),enemiesEl=document.getElementById('enemies'),
+      bestEl=document.getElementById('best'),
+      startBtn=document.getElementById('startBtn'),restartBtn=document.getElementById('restartBtn'),
+      selWrap=document.getElementById('selWrap'),upgradeBtn=document.getElementById('upgradeBtn'),
+      sellBtn=document.getElementById('sellBtn');
+  // Fixed 60-steps-per-second simulation: the battle must play the same on
+  // 60Hz and 120Hz screens, so it always advances in DT chunks.
+  var W=720,H=460,DT=1/60;
+  var BEST_KEY='castleDefenseBest';
+  var START_COINS=120,TOWER_COST=50,UPGRADE_COST=40,MAX_LEVEL=3,MAX_WAVES=8,START_HEALTH=10;
+  var T_EN={
+    castle_best:"Best:",
+    castle_clear:"Wave {n} cleared! +{c} bonus coins.",
+    castle_coins:"Coins:",
+    castle_desc:"A tower-defence battle: place towers beside the winding path, upgrade them, and keep the marching foes from reaching your castle.",
+    castle_enemies:"Enemies:",
+    castle_health:"Castle:",
+    castle_how:"How to play: tap an empty glowing plot to build a tower for 50 coins — towers shoot enemies on their own. Tap a tower to upgrade it (+damage and range) or sell it. Press Start Wave to send the next wave; enemies that reach the castle cost 1 health. Clear all 8 waves to win!",
+    castle_intro:"Build towers, stop the march, and defend your castle through 8 waves!",
+    castle_max:"Tower is fully upgraded!",
+    castle_newbest:"New best: wave {n}!",
+    castle_nocoins:"Not enough coins!",
+    castle_over:"The castle has fallen! Game over.",
+    castle_place:"Tower built! It will shoot enemies in range.",
+    castle_press:"Press Start Wave to begin the first wave.",
+    castle_ready:"Ready — place towers, then start the wave.",
+    castle_sell:"Tower sold.",
+    castle_startwave:"Start Wave",
+    castle_upgrade:"Tower upgraded to level {n}!",
+    castle_wave:"Wave:",
+    castle_win:"Victory! Your castle stands after all 8 waves!",
+    play_castle:"Play Castle Defense"
+  };
+  function t(k,n,c){
+    var s='';
+    if(window.MGA_T){try{var v=window.MGA_T(k,n);if(v)s=v;}catch(e){}}
+    if(!s)s=T_EN[k]||'';
+    if(typeof n!=='undefined')s=s.replace('{n}',n);
+    if(typeof c!=='undefined')s=s.replace('{c}',c);
+    return s;
+  }
+  function beep(f,d){if(window.mgaBeep)window.mgaBeep(f,d);}
+  // The winding path enemies march along, ending at the castle gate.
+  var PATH=[
+    {x:-20,y:60},{x:200,y:60},{x:200,y:180},{x:440,y:180},
+    {x:440,y:330},{x:600,y:330},{x:600,y:230},{x:645,y:230}
+  ];
+  var CASTLE={x:672,y:230};
+  // Build plots beside the path (never on it).
+  var PLOTS=[
+    {x:120,y:150},{x:290,y:110},{x:290,y:260},
+    {x:500,y:250},{x:520,y:400},{x:650,y:400}
+  ];
+  function waveDef(n){
+    return {
+      count:4+n*2,
+      hp:20+n*12,
+      speed:28+n*2,
+      reward:8+n*2,
+      interval:Math.max(0.45,0.95-n*0.05)
+    };
+  }
+  var wave=1,coins=START_COINS,health=START_HEALTH,best=0;
+  var towers=[],enemies=[],tracers=[];
+  var waveActive=false,spawnQueue=0,spawnTimer=0,over=false,won=false,newBest=false;
+  var selected=-1; // index into towers, or -1
+  function loadBest(){
+    try{
+      var v=window.localStorage?window.localStorage.getItem(BEST_KEY):null;
+      best=v?parseInt(v,10)||0:0;
+    }catch(e){best=0;}
+  }
+  function saveBest(){
+    try{if(window.localStorage)window.localStorage.setItem(BEST_KEY,String(best));}catch(e){}
+  }
+  function updateHUD(){
+    waveEl.textContent=wave+' / '+MAX_WAVES;
+    coinsEl.textContent=coins;
+    healthEl.textContent=health;
+    enemiesEl.textContent=enemies.length+spawnQueue;
+    bestEl.textContent=best?('Wave '+best):'—';
+    startBtn.style.display=(!waveActive&&!over&&!won)?'':'none';
+    selWrap.style.display=(selected>=0&&selected<towers.length)?'flex':'none';
+  }
+  function towerStats(level){
+    return {damage:12+(level-1)*8,range:95+(level-1)*12,rate:0.45};
+  }
+  function plotTower(i){
+    for(var k=0;k<towers.length;k++)if(towers[k].plot===i)return towers[k];
+    return null;
+  }
+  function placeTower(plot){
+    if(over||won)return false;
+    if(plot<0||plot>=PLOTS.length)return false;
+    if(plotTower(plot))return false;
+    if(coins<TOWER_COST)return false;
+    coins-=TOWER_COST;
+    towers.push({plot:plot,x:PLOTS[plot].x,y:PLOTS[plot].y,level:1,cool:0,invested:TOWER_COST,angle:-Math.PI/2});
+    beep(520,0.1);
+    statusEl.textContent=t('castle_place');
+    selected=towers.length-1;
+    updateHUD();
+    return true;
+  }
+  function upgradeTower(){
+    if(selected<0||selected>=towers.length)return false;
+    var tw=towers[selected];
+    if(tw.level>=MAX_LEVEL){statusEl.textContent=t('castle_max');return false;}
+    if(coins<UPGRADE_COST){statusEl.textContent=t('castle_nocoins');return false;}
+    coins-=UPGRADE_COST;
+    tw.level++;
+    tw.invested+=UPGRADE_COST;
+    beep(700,0.12);
+    statusEl.textContent=t('castle_upgrade',tw.level);
+    updateHUD();
+    return true;
+  }
+  function sellTower(){
+    if(selected<0||selected>=towers.length)return false;
+    var tw=towers[selected];
+    coins+=Math.floor(tw.invested/2);
+    towers.splice(selected,1);
+    selected=-1;
+    beep(300,0.1);
+    statusEl.textContent=t('castle_sell');
+    updateHUD();
+    return true;
+  }
+  function spawnEnemy(x,y,hp,wp){
+    var def=waveDef(wave);
+    var e={
+      x:(typeof x==='number')?x:PATH[0].x,
+      y:(typeof y==='number')?y:PATH[0].y,
+      hp:(typeof hp==='number')?hp:def.hp,
+      maxHp:(typeof hp==='number')?hp:def.hp,
+      speed:def.speed,
+      reward:def.reward,
+      wp:(typeof wp==='number')?wp:0
+    };
+    enemies.push(e);
+    return e;
+  }
+  function startWave(){
+    if(waveActive||over||won)return false;
+    var def=waveDef(wave);
+    spawnQueue=def.count;
+    spawnTimer=0.2;
+    waveActive=true;
+    statusEl.textContent=t('castle_press');
+    beep(440,0.15);
+    updateHUD();
+    return true;
+  }
+  function distToEnemy(tw,e){
+    var dx=e.x-tw.x,dy=e.y-tw.y;
+    return Math.sqrt(dx*dx+dy*dy);
+  }
+  function waveCleared(){
+    var bonus=20+wave*5;
+    coins+=bonus;
+    waveActive=false;
+    beep(880,0.3);
+    if(wave>=MAX_WAVES){
+      won=true;
+      if(best<MAX_WAVES){best=MAX_WAVES;newBest=true;saveBest();}
+      statusEl.textContent=t('castle_win')+(newBest?' '+t('castle_newbest',MAX_WAVES):'');
+    }else{
+      if(wave>best){best=wave;saveBest();}
+      statusEl.textContent=t('castle_clear',wave,bonus);
+      wave++;
+    }
+    updateHUD();
+  }
+  function gameOver(){
+    over=true;
+    waveActive=false;
+    beep(120,0.5);
+    statusEl.textContent=t('castle_over');
+    updateHUD();
+  }
+  // One fixed DT step of simulation. Deterministic: same inputs, same result.
+  function step(dt){
+    if(over||won)return;
+    // Spawn the next enemy of the wave.
+    if(waveActive&&spawnQueue>0){
+      spawnTimer-=dt;
+      if(spawnTimer<=0){
+        spawnEnemy();
+        spawnQueue--;
+        spawnTimer=waveDef(wave).interval;
+      }
+    }
+    // Move enemies along the path.
+    for(var i=enemies.length-1;i>=0;i--){
+      var e=enemies[i];
+      var target=PATH[e.wp+1];
+      if(!target){
+        // Reached the castle gate: 1 health lost.
+        enemies.splice(i,1);
+        health-=1;
+        beep(150,0.25);
+        updateHUD();
+        if(health<=0){gameOver();return;}
+        continue;
+      }
+      var dx=target.x-e.x,dy=target.y-e.y;
+      var d=Math.sqrt(dx*dx+dy*dy);
+      var mv=e.speed*dt;
+      if(d<=mv){
+        e.x=target.x;e.y=target.y;
+        e.wp++;
+      }else{
+        e.x+=dx/d*mv;
+        e.y+=dy/d*mv;
+      }
+    }
+    // Towers shoot the enemy furthest along the path that is in range.
+    for(var j=0;j<towers.length;j++){
+      var tw=towers[j];
+      tw.cool-=dt;
+      if(tw.cool>0)continue;
+      var st=towerStats(tw.level);
+      var bestE=null,bestProg=-1;
+      for(var k=0;k<enemies.length;k++){
+        var en=enemies[k];
+        if(distToEnemy(tw,en)>st.range)continue;
+        var prog=en.wp*1000+Math.sqrt(Math.pow(en.x-PATH[en.wp].x,2)+Math.pow(en.y-PATH[en.wp].y,2));
+        if(prog>bestProg){bestProg=prog;bestE=en;}
+      }
+      if(bestE){
+        tw.angle=Math.atan2(bestE.y-tw.y,bestE.x-tw.x);
+        tw.cool=st.rate;
+        bestE.hp-=st.damage;
+        tracers.push({x1:tw.x,y1:tw.y,x2:bestE.x,y2:bestE.y,life:0.12});
+        beep(660,0.03);
+        if(bestE.hp<=0){
+          enemies.splice(enemies.indexOf(bestE),1);
+          coins+=bestE.reward;
+          beep(880,0.08);
+        }
+      }
+    }
+    // Fade shot tracers.
+    for(var m=tracers.length-1;m>=0;m--){
+      tracers[m].life-=dt;
+      if(tracers[m].life<=0)tracers.splice(m,1);
+    }
+    // Wave cleared when everything has spawned and every enemy is gone.
+    if(waveActive&&spawnQueue===0&&enemies.length===0)waveCleared();
+    updateHUD();
+  }
+  function restart(){
+    wave=1;coins=START_COINS;health=START_HEALTH;
+    towers=[];enemies=[];tracers=[];
+    waveActive=false;spawnQueue=0;spawnTimer=0;over=false;won=false;newBest=false;
+    selected=-1;
+    statusEl.textContent=t('castle_press');
+    updateHUD();
+  }
+  function pointerPos(e){
+    var r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+  }
+  function nearestPlot(p){
+    var bi=-1,bd=34;
+    for(var i=0;i<PLOTS.length;i++){
+      var dx=p.x-PLOTS[i].x,dy=p.y-PLOTS[i].y;
+      var d=Math.sqrt(dx*dx+dy*dy);
+      if(d<bd){bd=d;bi=i;}
+    }
+    return bi;
+  }
+  canvas.addEventListener('pointerdown',function(e){
+    if(over||won)return;
+    var p=pointerPos(e);
+    var pi=nearestPlot(p);
+    if(pi<0){selected=-1;updateHUD();return;}
+    var tw=plotTower(pi);
+    if(tw){
+      selected=towers.indexOf(tw);
+      updateHUD();
+      return;
+    }
+    if(coins<TOWER_COST){statusEl.textContent=t('castle_nocoins');return;}
+    placeTower(pi);
+    if(e.preventDefault)e.preventDefault();
+  });
+  startBtn.addEventListener('click',function(){startWave();});
+  restartBtn.addEventListener('click',function(){restart();});
+  upgradeBtn.addEventListener('click',function(){upgradeTower();});
+  sellBtn.addEventListener('click',function(){sellTower();});
+  function drawPath(){
+    ctx.strokeStyle='#d9a066';
+    ctx.lineWidth=32;
+    ctx.lineJoin='round';
+    ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(PATH[0].x,PATH[0].y);
+    for(var i=1;i<PATH.length;i++)ctx.lineTo(PATH[i].x,PATH[i].y);
+    ctx.stroke();
+    ctx.strokeStyle='#b07a45';
+    ctx.lineWidth=2;
+    ctx.setLineDash([12,12]);
+    ctx.beginPath();
+    ctx.moveTo(PATH[0].x,PATH[0].y);
+    for(var j=1;j<PATH.length;j++)ctx.lineTo(PATH[j].x,PATH[j].y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function drawCastle(){
+    var cx=CASTLE.x,cy=CASTLE.y;
+    // Stone keep.
+    ctx.fillStyle='#9ca3af';
+    ctx.fillRect(cx-26,cy-58,52,96);
+    ctx.fillStyle='#6b7280';
+    ctx.fillRect(cx-26,cy-58,52,10);
+    for(var b=0;b<4;b++)ctx.fillRect(cx-26+b*14,cy-70,10,14);
+    // Side turrets.
+    ctx.fillStyle='#9ca3af';
+    ctx.fillRect(cx-46,cy-34,18,72);
+    ctx.fillRect(cx+28,cy-34,18,72);
+    ctx.fillStyle='#6b7280';
+    ctx.fillRect(cx-46,cy-34,18,8);
+    ctx.fillRect(cx+28,cy-34,18,8);
+    ctx.fillStyle='#4b5563';
+    ctx.fillRect(cx-46,cy-46,18,12);
+    ctx.fillRect(cx+28,cy-46,18,12);
+    // Door and window.
+    ctx.fillStyle='#78350f';
+    ctx.beginPath();ctx.arc(cx,cy+38,12,Math.PI,0);ctx.fill();
+    ctx.fillRect(cx-12,cy+26,24,12);
+    ctx.fillStyle='#fde047';
+    ctx.fillRect(cx-5,cy-34,10,14);
+    // Flag.
+    ctx.strokeStyle='#1f2937';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(cx,cy-70);ctx.lineTo(cx,cy-96);ctx.stroke();
+    ctx.fillStyle='#dc2626';
+    ctx.beginPath();ctx.moveTo(cx,cy-96);ctx.lineTo(cx+24,cy-89);ctx.lineTo(cx,cy-82);ctx.closePath();ctx.fill();
+    // Health pips above the castle.
+    for(var h=0;h<START_HEALTH;h++){
+      ctx.fillStyle=h<health?'#ef4444':'#d1d5db';
+      ctx.beginPath();ctx.arc(cx-45+h*10,cy-108,4,0,Math.PI*2);ctx.fill();
+    }
+  }
+  function draw(){
+    if(!ctx)return;
+    ctx.clearRect(0,0,W,H);
+    // Grass with mowing stripes.
+    ctx.fillStyle='#4ade80';
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#22c55e';
+    for(var s=0;s<6;s++){
+      if(s%2===0)ctx.fillRect(0,s*80,W,80);
+    }
+    // Flowers and tufts.
+    var flowers=[[40,420],[700,40],[680,430],[48,420],[360,420]];
+    for(var f=0;f<flowers.length;f++){
+      var fx=flowers[f][0],fy=flowers[f][1];
+      ctx.fillStyle='#f472b6';
+      for(var p=0;p<5;p++){
+        var a=p*Math.PI*2/5;
+        ctx.beginPath();ctx.arc(fx+Math.cos(a)*6,fy+Math.sin(a)*6,4,0,Math.PI*2);ctx.fill();
+      }
+      ctx.fillStyle='#fde047';
+      ctx.beginPath();ctx.arc(fx,fy,4,0,Math.PI*2);ctx.fill();
+    }
+    drawPath();
+    // Build plots.
+    for(var i=0;i<PLOTS.length;i++){
+      var pl=PLOTS[i];
+      var occ=plotTower(i);
+      ctx.fillStyle=occ?'#a8a29e':'#fde68a';
+      ctx.beginPath();ctx.arc(pl.x,pl.y,22,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=occ?'#57534e':'#d97706';
+      ctx.lineWidth=3;
+      ctx.setLineDash(occ?[]:[6,5]);
+      ctx.beginPath();ctx.arc(pl.x,pl.y,22,0,Math.PI*2);ctx.stroke();
+      ctx.setLineDash([]);
+      if(!occ){
+        ctx.fillStyle='#92400e';
+        ctx.font='bold 20px sans-serif';
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        ctx.fillText('+',pl.x,pl.y+1);
+      }
+    }
+    drawCastle();
+    // Towers.
+    for(var j=0;j<towers.length;j++){
+      var tw=towers[j];
+      var st=towerStats(tw.level);
+      if(selected===j){
+        ctx.strokeStyle='rgba(255,255,255,0.9)';
+        ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(tw.x,tw.y,st.range,0,Math.PI*2);ctx.stroke();
+        ctx.strokeStyle='#fde047';
+        ctx.lineWidth=3;
+        ctx.beginPath();ctx.arc(tw.x,tw.y,26,0,Math.PI*2);ctx.stroke();
+      }
+      // Stone base.
+      ctx.fillStyle='#78716c';
+      ctx.fillRect(tw.x-13,tw.y-13,26,26);
+      ctx.strokeStyle='#44403c';ctx.lineWidth=2;
+      ctx.strokeRect(tw.x-13,tw.y-13,26,26);
+      // Level pips.
+      ctx.fillStyle='#fde047';
+      for(var l=0;l<tw.level;l++){
+        ctx.beginPath();ctx.arc(tw.x-8+l*8,tw.y+18,3,0,Math.PI*2);ctx.fill();
+      }
+      // Rotating barrel.
+      ctx.strokeStyle='#1f2937';ctx.lineWidth=6;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(tw.x,tw.y);
+      ctx.lineTo(tw.x+Math.cos(tw.angle)*24,tw.y+Math.sin(tw.angle)*24);ctx.stroke();
+      ctx.fillStyle='#374151';
+      ctx.beginPath();ctx.arc(tw.x,tw.y,9,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#f59e0b';
+      ctx.beginPath();ctx.arc(tw.x,tw.y,5,0,Math.PI*2);ctx.fill();
+    }
+    // Shot tracers.
+    for(var m=0;m<tracers.length;m++){
+      var tr=tracers[m];
+      ctx.strokeStyle='rgba(253,224,71,'+(tr.life/0.12)+')';
+      ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(tr.x1,tr.y1);ctx.lineTo(tr.x2,tr.y2);ctx.stroke();
+    }
+    // Enemies (marching foes with helmets) and health bars.
+    for(var k=0;k<enemies.length;k++){
+      var e=enemies[k];
+      ctx.fillStyle='rgba(0,0,0,0.25)';
+      ctx.beginPath();ctx.ellipse(e.x+2,e.y+9,10,4,0,0,Math.PI*2);ctx.fill();
+      // Body.
+      ctx.fillStyle='#16a34a';
+      ctx.beginPath();ctx.arc(e.x,e.y,11,0,Math.PI*2);ctx.fill();
+      // Helmet.
+      ctx.fillStyle='#6b7280';
+      ctx.beginPath();ctx.arc(e.x,e.y-3,11,Math.PI,0);ctx.fill();
+      ctx.fillRect(e.x-11,e.y-4,22,4);
+      // Eyes.
+      ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(e.x-4,e.y+1,2.5,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(e.x+4,e.y+1,2.5,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#111827';
+      ctx.beginPath();ctx.arc(e.x-4,e.y+1,1.2,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(e.x+4,e.y+1,1.2,0,Math.PI*2);ctx.fill();
+      // Health bar.
+      ctx.fillStyle='#111827';
+      ctx.fillRect(e.x-12,e.y-20,24,5);
+      ctx.fillStyle='#ef4444';
+      ctx.fillRect(e.x-11,e.y-19,22*Math.max(0,e.hp/e.maxHp),3);
+    }
+  }
+  // Fixed-timestep loop: accumulate real time, simulate in DT chunks.
+  var acc=0,last=0;
+  function frame(ts){
+    if(typeof requestAnimationFrame==='function')requestAnimationFrame(frame);
+    if(!last)last=ts;
+    var el=(ts-last)/1000;
+    last=ts;
+    if(el>0.25)el=0.25;
+    acc+=el;
+    var n=0;
+    while(acc>=DT&&n<5){step(DT);acc-=DT;n++;}
+    if(n===5)acc=0;
+    draw();
+  }
+  loadBest();
+  restart();
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(frame);
+  draw();
+  // Test hook (harmless in production): lets a node harness verify the game.
+  window.__castleTest={
+    state:function(){
+      return {wave:wave,coins:coins,health:health,best:best,
+        waveActive:waveActive,spawnQueue:spawnQueue,over:over,won:won,
+        towers:towers.map(function(tw){return {plot:tw.plot,x:tw.x,y:tw.y,level:tw.level,invested:tw.invested};}),
+        enemies:enemies.map(function(e){return {x:e.x,y:e.y,hp:e.hp,maxHp:e.maxHp,wp:e.wp};}),
+        selected:selected};
+    },
+    placeTower:placeTower,
+    upgradeTower:upgradeTower,
+    sellTower:sellTower,
+    startWave:startWave,
+    spawnEnemy:spawnEnemy,
+    step:function(n){n=n||1;for(var i=0;i<n;i++)step(DT);},
+    restart:restart
+  };
+})();
+</script>
+  <p><a href="index.html" data-i18n="back">← Back to all games</a></p>
+</main>
+<footer>
+  <a href="about.html" data-i18n="about">About</a> · <a href="contact.html" data-i18n="contact">Contact</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms</a>
+</footer>
+<script src="game-controls.js"></script>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="lang-day4.js"></script>
+<script src="lang-day5.js"></script>
+<script src="lang-day6.js"></script>
+<script src="lang-day7.js"></script>
+<script src="lang-day8.js"></script>
+<script src="lang-day9.js"></script>
+<script src="lang-day10.js"></script>
+<script src="lang-day11.js"></script>
+<script src="lang-day12.js"></script>
+<script src="lang-day13.js"></script>
+<script src="lang-day14.js"></script>
+<script src="lang-day15.js"></script>
+<script src="lang-day16.js"></script>
+<script src="lang-day17.js"></script>
+<script src="lang-day18.js"></script>
+<script src="lang-day19.js"></script>
+<script src="lang-day20.js"></script>
+<script src="lang-day21.js"></script>
+</body>
+</html>
